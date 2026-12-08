@@ -113,6 +113,7 @@ async function resumeGame(save) {
   G.missionState = save.missionState;
   G.activeFires = save.activeFires || [];
   G.selectedUnit = null;
+  G.heliSelected = false;
   G.actionMode = null;
   G.currentWeapon = null;
   G.pendingAoe = null;

@@ -145,7 +145,7 @@ async function playCampaign(opts, variant, index) {
          applyCampaignSupplies(CAMPAIGN, CAMPAIGN.inProgress.supplies)`);
     const result = await playTurns(g, opts);
     // Ritirata: soldati come sono ora (nel gioco: come all'ultimo salvataggio)
-    const deb = run(`campaignResolve(CAMPAIGN, G.units, ${result === "win"}, { retreat: ${result === "retreat"} })`);
+    const deb = run(`campaignResolve(CAMPAIGN, G.units, ${result === "win"}, { retreat: ${result === "retreat"}, extracted: ${result === "draw"} })`);
     missions.push({ op, choice: c.id, tier: c.tier, mission: c.missionType, result, kia: deb.soldiers.filter((s) => s.outcome === "kia").length, turns: run("G.turn") });
   }
   const st = JSON.parse(JSON.stringify(run("CAMPAIGN")));

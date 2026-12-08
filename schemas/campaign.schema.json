@@ -337,6 +337,11 @@
           "markdownDescription": "Pressione massima; default 4\n\n*Maximum pressure; default 4*",
           "type": "integer",
           "minimum": 0
+        },
+        "extractionPressure": {
+          "description": "Variazione della pressione VC quando la missione si chiude con l'estrazione in elicottero (pareggio); default 1\n\nVC pressure change when the mission ends with the helicopter extraction (draw); default 1",
+          "markdownDescription": "Variazione della pressione VC quando la missione si chiude con l'estrazione in elicottero (pareggio); default 1\n\n*VC pressure change when the mission ends with the helicopter extraction (draw); default 1*",
+          "type": "integer"
         }
       },
       "additionalProperties": false
@@ -743,6 +748,9 @@
               "type": "string"
             },
             "incoming": {
+              "type": "string"
+            },
+            "helicopter": {
               "type": "string"
             }
           },
@@ -1701,6 +1709,7 @@
             "MELEE": {},
             "ARTILLERY": {},
             "NAPALM": {},
+            "EXTRACTION": {},
             "ENEMY_CLASSES": {},
             "VC_MIX": {}
           },

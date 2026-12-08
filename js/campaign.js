@@ -61,6 +61,9 @@ const CAMPAIGN_RULES = {
   },
   pressureVc: 1,
   maxPressure: 4,
+  // Missione chiusa con l'estrazione in elicottero (extraction.js): niente
+  // ricompensa, l'operazione va ripetuta, la pressione VC sale di tanto
+  extractionPressure: 1,
 };
 
 // Perk dei soldati. config.json "perks" li modifica o ne aggiunge
@@ -473,8 +476,11 @@ function campaignChoosePerk(st, sid, perkId) {
 
 // Fine di una missione: aggiorna plotone, PR e avanzamento; units = unità
 // della missione (G.units, o quelle dell'ultimo salvataggio in ritirata).
+// extracted: chiusa con l'estrazione in elicottero (pareggio: come una
+// sconfitta, ma chi è rimasto a terra, u.missing, è disperso e la pressione
+// VC sale di extractionPressure).
 // Restituisce il debriefing (salvato anche in st.debrief)
-function campaignResolve(st, units, win, { retreat = false } = {}) {
+function campaignResolve(st, units, win, { retreat = false, extracted = false } = {}) {
   const rules = campaignRules(st);
   const ip = st.inProgress || { opIndex: st.opIndex, choice: 0, deployed: units.map((u) => u.cid) };
   const op = st.ops[ip.opIndex];
@@ -485,6 +491,7 @@ function campaignResolve(st, units, win, { retreat = false } = {}) {
     choice: ip.choice,
     win: win && !retreat,
     retreat,
+    extracted: extracted && !win,
     soldiers: [],
     recovered: [],
     pr: 0,
@@ -508,7 +515,13 @@ function campaignResolve(st, units, win, { retreat = false } = {}) {
     const r = { id: s.id, name: soldierFullName(s), cls: s.cls, kills, xp: 0, rankBefore: s.rank, outcome: "fit" };
     s.missions++;
     s.kills += kills;
-    if (!u.alive) {
+    if (u.missing) {
+      // Rimasto a terra quando l'elicottero è decollato
+      r.outcome = "mia";
+      kia++;
+      st.roster.splice(st.roster.indexOf(s), 1);
+      st.fallen.push({ ...s, status: "mia", opIndex: ip.opIndex, opName: campaignOpName(st, ip.opIndex) });
+    } else if (!u.alive) {
       if (deb.win && Math.random() < rules.medevacChance) {
         r.outcome = "medevac";
         s.status = "wounded";
@@ -531,7 +544,7 @@ function campaignResolve(st, units, win, { retreat = false } = {}) {
       }
     }
     // Esperienza e promozioni (non in ritirata, non ai caduti)
-    if (!retreat && r.outcome !== "kia") {
+    if (!retreat && r.outcome !== "kia" && r.outcome !== "mia") {
       r.xp =
         (u.alive ? rules.xp.survive : 0) +
         kills * rules.xp.kill +
@@ -557,11 +570,16 @@ function campaignResolve(st, units, win, { retreat = false } = {}) {
       st.pressure = clamp(before + (rules.tiers[choice.tier]?.pressure || 0), 0, rules.maxPressure);
       deb.pressure = st.pressure - before;
     }
+    if (deb.extracted) {
+      const before = st.pressure || 0;
+      st.pressure = clamp(before + (rules.extractionPressure ?? 1), 0, rules.maxPressure);
+      deb.pressure = st.pressure - before;
+    }
   }
   const prBefore = st.requisition;
   st.requisition = Math.max(0, st.requisition + deb.pr);
   deb.pr = st.requisition - prBefore;
-  st.log.push({ op: ip.opIndex, choice: choice.id, win: deb.win, retreat, kia, pr: deb.pr });
+  st.log.push({ op: ip.opIndex, choice: choice.id, win: deb.win, retreat, extracted: deb.extracted, kia, pr: deb.pr });
   if (deb.win) st.opIndex++;
   st.inProgress = null;
   st.debrief = deb;
@@ -643,7 +661,7 @@ const campaignMissionActive = () => !!G.missionState?.campaign && G.phase !== "g
 let _campaignDebriefPending = false;
 
 // Da game.js:showGameOver (dopo clearSave)
-function campaignGameOver(win) {
+function campaignGameOver(win, { extracted = false } = {}) {
   const btn = document.getElementById("btn-restart");
   _campaignDebriefPending = false;
   if (!G.missionState?.campaign) {
@@ -652,7 +670,7 @@ function campaignGameOver(win) {
   }
   loadCampaign();
   if (!CAMPAIGN?.inProgress) return;
-  campaignResolve(CAMPAIGN, G.units, win);
+  campaignResolve(CAMPAIGN, G.units, win, { extracted });
   saveCampaign();
   _campaignDebriefPending = true;
   btn.textContent = t("campaign.back_to_hq");
@@ -1000,8 +1018,8 @@ function memorialHTML(st) {
   const rules = campaignRules(st);
   return `<div class="cmp-memorial">${st.fallen
     .map(
-      (s) => `<div class="cmp-fallen">✝ ${classBadge(s.cls)} <b>${_esc(rankLabel(rules, s.rank))} ${_esc(soldierFullName(s))}</b>
-        <span class="mdesc">${t("campaign.fallen_line", { op: _esc(s.opName), missions: s.missions, kills: s.kills })}</span></div>`,
+      (s) => `<div class="cmp-fallen">${s.status === "mia" ? "?" : "✝"} ${classBadge(s.cls)} <b>${_esc(rankLabel(rules, s.rank))} ${_esc(soldierFullName(s))}</b>
+        <span class="mdesc">${t(s.status === "mia" ? "campaign.missing_line" : "campaign.fallen_line", { op: _esc(s.opName), missions: s.missions, kills: s.kills })}</span></div>`,
     )
     .join("")}</div>`;
 }
@@ -1070,11 +1088,17 @@ function renderCampaignDebrief() {
   const d = st.debrief;
   const rules = campaignRules(st);
   const box = document.getElementById("campaign-box");
-  const title = d.retreat ? "campaign.debrief_retreat" : d.win ? "campaign.debrief_win" : "campaign.debrief_loss";
+  const title = d.retreat
+    ? "campaign.debrief_retreat"
+    : d.win
+      ? "campaign.debrief_win"
+      : d.extracted
+        ? "campaign.debrief_extracted"
+        : "campaign.debrief_loss";
   const rows = d.soldiers
     .map((r) => {
       const promo = r.promoted != null ? ` <span class="cmp-good">${t("campaign.promoted", { rank: _esc(rankLabel(rules, r.promoted, "name")) })}</span>` : "";
-      const tone = { fit: "cmp-good", light: "cmp-warn", severe: "cmp-warn", medevac: "cmp-warn", kia: "cmp-bad" }[r.outcome];
+      const tone = { fit: "cmp-good", light: "cmp-warn", severe: "cmp-warn", medevac: "cmp-warn", kia: "cmp-bad", mia: "cmp-bad" }[r.outcome];
       return `<div class="cmp-deb-row">${classBadge(r.cls)} <b>${_esc(r.name)}</b>
         <span class="${tone}">${t(`campaign.outcome.${r.outcome}`, { n: rules.recovery[{ light: "light", severe: "severe", medevac: "medevac" }[r.outcome]] })}</span>
         <span class="mdesc">${t("campaign.deb_line", { xp: r.xp, kills: r.kills })}</span>${promo}</div>`;
@@ -1086,7 +1110,7 @@ function renderCampaignDebrief() {
     .map((s) => _esc(soldierFullName(s)));
   const pr = d.pr > 0 ? `+${d.pr}` : `${d.pr}`;
   box.innerHTML = `
-    <h2 class="${d.win ? "win" : "lose"}">${t(title)}</h2>
+    <h2 class="${d.win ? "win" : d.extracted ? "draw" : "lose"}">${t(title)}</h2>
     <p>${_esc(campaignOpName(st, d.opIndex))}</p>
     <div class="cmp-section cmp-debrief">${rows}</div>
     ${recovered.length ? `<p>${t("campaign.recovered", { names: recovered.join(", ") })}</p>` : ""}

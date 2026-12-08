@@ -54,7 +54,7 @@ const SCHEMA_SCHEMA = _sc.str({ d: ["Percorso del JSON Schema per l'editor (es. 
 // Effetti sonori sostituibili (sounds.js:sfx); gli spari si configurano per arma
 const SFX_KEYS = [
   "move", "stance", "hit", "death", "miss", "ambush", "demolition", "disarm", "melee", "reload", "heal",
-  "overwatch", "spawn", "turn_end", "victory", "defeat", "click", "jet", "napalm", "birds", "mortar", "incoming",
+  "overwatch", "spawn", "turn_end", "victory", "defeat", "click", "jet", "napalm", "birds", "mortar", "incoming", "helicopter",
 ];
 const TUTORIAL_EVENTS = [
   "select", "move", "rotate", "stance", "attack", "kill", "aoe", "reload", "firstaid", "special",
@@ -575,6 +575,7 @@ const SCHEMA_CAMPAIGN_RULES = _sc.obj({
   }), { key: ["livello", "level"], d: ["Livelli delle scelte; default `easy` (−2 VC, 2 PR, pressione +1), `normal` (3 PR), `hard` (+2 VC, 5 PR, pressione −1)", "Choice levels; default `easy` (−2 VC, 2 RP, pressure +1), `normal` (3 RP), `hard` (+2 VC, 5 RP, pressure −1)"] }),
   pressureVc: _sc.int({ min: 0, d: ["VC in più per punto di pressione; default 1", "Extra VC per pressure point; default 1"] }),
   maxPressure: _sc.int({ min: 0, d: ["Pressione massima; default 4", "Maximum pressure; default 4"] }),
+  extractionPressure: _sc.int({ d: ["Variazione della pressione VC quando la missione si chiude con l'estrazione in elicottero (pareggio); default 1", "VC pressure change when the mission ends with the helicopter extraction (draw); default 1"] }),
 }, { d: ["Regole della campagna", "Campaign rules"] });
 
 const SCHEMA_CAMPAIGN = _sc.obj({

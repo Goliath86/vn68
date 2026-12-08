@@ -317,6 +317,14 @@ function onCanvasClick(e) {
     }
   }
 
+  // Elicottero d'estrazione a terra (extraction.js): se il soldato
+  // selezionato può raggiungerlo il click sopra lo fa salire (sopra), se no
+  // lo seleziona; lo si seleziona sempre anche dalla scheda nella squadra
+  if (heliAt(col, row)) {
+    selectHeli();
+    return;
+  }
+
   // Selezione unità
   if (clickedUnit) {
     G.selectedUnit = clickedUnit;
@@ -328,6 +336,7 @@ function onCanvasClick(e) {
 
   // Deseleziona
   G.selectedUnit = null;
+  G.heliSelected = false;
   updateUI();
   render();
 }

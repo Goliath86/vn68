@@ -151,6 +151,16 @@
                         Abilità spec.
                     </button>
 
+                    <!-- Elicottero d'estrazione selezionato: decollo (extraction.js) -->
+                    <button
+                        class="btn btn-takeoff"
+                        id="btn-takeoff"
+                        data-i18n="buttons.takeoff"
+                        style="display: none"
+                    >
+                        🚁 Decolla
+                    </button>
+
                     <!-- Azioni secondarie: solo icone, nascoste se non disponibili -->
                     <div class="icon-actions" id="icon-actions">
                         <button class="btn btn-icon" id="btn-rotate" data-key="R" disabled>
@@ -164,6 +174,9 @@
                         </button>
                         <button class="btn btn-icon" id="btn-undo" data-key="U" disabled>
                             <span class="ic">↶</span>
+                        </button>
+                        <button class="btn btn-icon" id="btn-extract" data-key="E" disabled>
+                            <span class="ic">🚁</span>
                         </button>
                     </div>
 
@@ -352,6 +365,15 @@
                             Abilità spec.
                         </button>
 
+                        <button
+                            class="btn btn-takeoff"
+                            id="mob-btn-takeoff"
+                            data-i18n="buttons.takeoff"
+                            style="display: none"
+                        >
+                            🚁 Decolla
+                        </button>
+
                         <div class="icon-actions" id="mob-icon-actions">
                             <button class="btn btn-icon" id="mob-btn-rotate" disabled>
                                 <span class="ic">⟳</span>
@@ -368,6 +390,10 @@
                             <button class="btn btn-icon" id="mob-btn-undo" disabled>
                                 <span class="ic">↶</span>
                                 <span class="ic-label" data-i18n="buttons.undo_mobile">Annulla</span>
+                            </button>
+                            <button class="btn btn-icon" id="mob-btn-extract" disabled>
+                                <span class="ic">🚁</span>
+                                <span class="ic-label" data-i18n="buttons.extract_mobile">Estrazione</span>
                             </button>
                         </div>
 
@@ -556,6 +582,20 @@
                     <span class="qb-icon">↶</span>
                     <span class="qb-label" data-i18n="buttons.undo_mobile">
                         Annulla
+                    </span>
+                </button>
+
+                <button class="btn qb-btn" id="qb-takeoff">
+                    <span class="qb-icon">🛫</span>
+                    <span class="qb-label" data-i18n="buttons.takeoff_mobile">
+                        Decolla
+                    </span>
+                </button>
+
+                <button class="btn qb-btn" id="qb-extract">
+                    <span class="qb-icon">🚁</span>
+                    <span class="qb-label" data-i18n="buttons.extract_mobile">
+                        Estrazione
                     </span>
                 </button>
             </div>
@@ -865,6 +905,7 @@
         <script src="js/guerrilla.js"></script>
         <script src="js/tutorial.js"></script>
         <script src="js/campaign.js"></script>
+        <script src="js/extraction.js"></script>
 
         <script src="js/initModal.js"></script>
         <script src="js/mainMenu.js"></script>

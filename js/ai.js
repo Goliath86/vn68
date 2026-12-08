@@ -105,6 +105,9 @@ async function runEnemyTurn() {
   // Attacchi aerei al napalm richiesti nel turno precedente
   await resolveNapalm();
   if (G.phase === "gameover") return;
+  // Elicottero d'estrazione: atterraggio e avvisi (extraction.js)
+  extractionTurnStart();
+  if (G.phase === "gameover") return;
 
   saveGame();
 

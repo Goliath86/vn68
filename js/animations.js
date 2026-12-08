@@ -88,7 +88,9 @@ function _needsAnimLoop() {
     waterTiles().length > 0 ||
     cratersFading() ||
     remainsFading() ||
-    unitAnimActive()
+    unitAnimActive() ||
+    // Fumogeno della LZ e rotore dell'elicottero d'estrazione
+    _extractionAnimating()
   );
 }
 

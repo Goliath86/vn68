@@ -46,7 +46,7 @@ I JSON Schema in `schemas/` danno suggerimenti, descrizioni e controlli mentre s
 | `tileSize` | numero | (informativo) lato del tile in pixel. |
 | `image` | testo | Immagine di sfondo in `missions/`, o nella cartella della mod (sostituisce il disegno dei tile). → file in `missions/`. |
 | `ambient` | testo | Musica d'ambiente in loop durante la partita. → percorso di un file dalla cartella del gioco (in una mod e nelle sue mappe: dalla cartella della mod). |
-| `sounds` | oggetto { effetto → testo } | Effetti sonori della mappa (prevalgono su `config.json`). Chiavi: `move`, `stance`, `hit`, `death`, `miss`, `ambush`, `demolition`, `disarm`, `melee`, `reload`, `heal`, `overwatch`, `spawn`, `turn_end`, `victory`, `defeat`, `click`, `jet`, `napalm`, `birds`, `mortar`, `incoming`. |
+| `sounds` | oggetto { effetto → testo } | Effetti sonori della mappa (prevalgono su `config.json`). Chiavi: `move`, `stance`, `hit`, `death`, `miss`, `ambush`, `demolition`, `disarm`, `melee`, `reload`, `heal`, `overwatch`, `spawn`, `turn_end`, `victory`, `defeat`, `click`, `jet`, `napalm`, `birds`, `mortar`, `incoming`, `helicopter`. |
 | `tileTypes` | oggetto { carattere → [Tipo di tile](#tile) } | **Obbligatorio.** Tipi di tile per carattere della griglia. |
 | `grid` | array di testo o array di testo | **Obbligatorio.** Righe della mappa: stringhe (`"JJCCT…"`) o array di caratteri di `tileTypes`. |
 | `playerStart` | array di tile `{ col, row }` | Posizioni di partenza della squadra. |
@@ -141,7 +141,7 @@ I JSON Schema in `schemas/` danno suggerimenti, descrizioni e controlli mentre s
 | `vcMix` | oggetto { classe VC → numero ≥ 0 } | Composizione dello schieramento iniziale e, senza `ambushMix`, dell'imboscata; pesi per classe VC. Default `{ "grunt": 3, "sniper_vc": 1, "commander": 1 }`. → classe VC (attuali: `grunt`, `sniper_vc`, `commander`, `mortar_vc`). |
 | `ambushMix` | oggetto { classe VC → numero ≥ 0 } | Composizione dell'imboscata; default `{ "grunt": 2, "sniper_vc": 1, "commander": 1 }`. → classe VC (attuali: `grunt`, `sniper_vc`, `commander`, `mortar_vc`). |
 | `reinforcementMix` | oggetto { classe VC → numero ≥ 0 } | Composizione dei rinforzi; default `{ "grunt": 1 }`. → classe VC (attuali: `grunt`, `sniper_vc`, `commander`, `mortar_vc`). |
-| `tuning` | oggetto { gruppo → qualsiasi } | Parametri di bilanciamento per questa missione, uniti in profondità ai valori del gioco (numeri e array sostituiti, oggetti uniti), es. `{ "VC_TACTICS": { "holdChance": 0.8 } }`. → gruppo di bilanciamento (vedi [tuning](#tuning)) (attuali: `VC_TACTICS`, `STANCES`, `MELEE`, `ARTILLERY`, `NAPALM`, `ENEMY_CLASSES`, `VC_MIX`). |
+| `tuning` | oggetto { gruppo → qualsiasi } | Parametri di bilanciamento per questa missione, uniti in profondità ai valori del gioco (numeri e array sostituiti, oggetti uniti), es. `{ "VC_TACTICS": { "holdChance": 0.8 } }`. → gruppo di bilanciamento (vedi [tuning](#tuning)) (attuali: `VC_TACTICS`, `STANCES`, `MELEE`, `ARTILLERY`, `NAPALM`, `EXTRACTION`, `ENEMY_CLASSES`, `VC_MIX`). |
 | `translations` | oggetto { lingua → [Testi di una lingua](#translations) } | Testi per lingua (`it`, `en`). |
 | `tutorial` | [Lezione dell'addestramento](#tutorial) |  |
 
@@ -292,7 +292,7 @@ Campi scritti dal gioco, accettati senza avvisi: `name`, `desc`, `specialLabel`.
 | `unitImages.<classe>.stand` | testo | In piedi (anche per le posture non indicate). → percorso di un file dalla cartella del gioco (in una mod e nelle sue mappe: dalla cartella della mod). |
 | `unitImages.<classe>.crouch` | testo | Accovacciato. → percorso di un file dalla cartella del gioco (in una mod e nelle sue mappe: dalla cartella della mod). |
 | `unitImages.<classe>.prone` | testo | Sdraiato. → percorso di un file dalla cartella del gioco (in una mod e nelle sue mappe: dalla cartella della mod). |
-| `sounds` | oggetto { effetto → testo } | Effetti sonori; senza, suoni sintetizzati. `birds` (stormo che si alza dalla giungla) non ha un suono sintetizzato: di default cerca `assets/birds.mp3` e, se manca, resta muto. `mortar` (partenza del colpo di mortaio VC) e `incoming` (grido "INCOMING!" della squadra prima dell'impatto) cercano di default `assets/mortar.mp3` e `assets/incoming.mp3`; se mancano, tonfo e fischio sintetizzati. Chiavi: `move`, `stance`, `hit`, `death`, `miss`, `ambush`, `demolition`, `disarm`, `melee`, `reload`, `heal`, `overwatch`, `spawn`, `turn_end`, `victory`, `defeat`, `click`, `jet`, `napalm`, `birds`, `mortar`, `incoming`. |
+| `sounds` | oggetto { effetto → testo } | Effetti sonori; senza, suoni sintetizzati. `birds` (stormo che si alza dalla giungla) non ha un suono sintetizzato: di default cerca `assets/birds.mp3` e, se manca, resta muto. `mortar` (partenza del colpo di mortaio VC) e `incoming` (grido "INCOMING!" della squadra prima dell'impatto) cercano di default `assets/mortar.mp3` e `assets/incoming.mp3`; se mancano, tonfo e fischio sintetizzati. Chiavi: `move`, `stance`, `hit`, `death`, `miss`, `ambush`, `demolition`, `disarm`, `melee`, `reload`, `heal`, `overwatch`, `spawn`, `turn_end`, `victory`, `defeat`, `click`, `jet`, `napalm`, `birds`, `mortar`, `incoming`, `helicopter`. |
 | `weapons` | oggetto { classe → array di [Arma](#weapon) } | Loadout per classe (US o VC); senza, ATK e gittata della classe. → classe US o VC (attuali: `assault`, `sniper`, `engineer`, `medic`, `grunt`, `sniper_vc`, `commander`, `mortar_vc`). |
 | `unitClasses` | oggetto { classe → [Classe della squadra US](#unit-class) } | Classi US: i campi scritti cambiano una classe esistente; un nome nuovo aggiunge una classe, che parte dalle statistiche dell'assalto e compare nel briefing (armi in `weapons`, immagine in `unitImages`). |
 | `enemyClasses` | oggetto { classe → [Classe VC](#enemy-class) } | Classi VC: i campi scritti cambiano una classe esistente; un nome nuovo aggiunge una classe, che parte dai valori del guerrigliero e compare in partita solo se inserita in una composizione (`vcMix`). |
@@ -364,7 +364,7 @@ Una mod è una cartella `mods/<cartella>/` con questo `mod.json`, elencata in [`
 | `config.unitImages.<classe>.stand` | testo | In piedi (anche per le posture non indicate). → percorso di un file dalla cartella del gioco (in una mod e nelle sue mappe: dalla cartella della mod). |
 | `config.unitImages.<classe>.crouch` | testo | Accovacciato. → percorso di un file dalla cartella del gioco (in una mod e nelle sue mappe: dalla cartella della mod). |
 | `config.unitImages.<classe>.prone` | testo | Sdraiato. → percorso di un file dalla cartella del gioco (in una mod e nelle sue mappe: dalla cartella della mod). |
-| `config.sounds` | oggetto { effetto → testo } | Effetti sonori; senza, suoni sintetizzati. `birds` (stormo che si alza dalla giungla) non ha un suono sintetizzato: di default cerca `assets/birds.mp3` e, se manca, resta muto. `mortar` (partenza del colpo di mortaio VC) e `incoming` (grido "INCOMING!" della squadra prima dell'impatto) cercano di default `assets/mortar.mp3` e `assets/incoming.mp3`; se mancano, tonfo e fischio sintetizzati. Chiavi: `move`, `stance`, `hit`, `death`, `miss`, `ambush`, `demolition`, `disarm`, `melee`, `reload`, `heal`, `overwatch`, `spawn`, `turn_end`, `victory`, `defeat`, `click`, `jet`, `napalm`, `birds`, `mortar`, `incoming`. |
+| `config.sounds` | oggetto { effetto → testo } | Effetti sonori; senza, suoni sintetizzati. `birds` (stormo che si alza dalla giungla) non ha un suono sintetizzato: di default cerca `assets/birds.mp3` e, se manca, resta muto. `mortar` (partenza del colpo di mortaio VC) e `incoming` (grido "INCOMING!" della squadra prima dell'impatto) cercano di default `assets/mortar.mp3` e `assets/incoming.mp3`; se mancano, tonfo e fischio sintetizzati. Chiavi: `move`, `stance`, `hit`, `death`, `miss`, `ambush`, `demolition`, `disarm`, `melee`, `reload`, `heal`, `overwatch`, `spawn`, `turn_end`, `victory`, `defeat`, `click`, `jet`, `napalm`, `birds`, `mortar`, `incoming`, `helicopter`. |
 | `config.weapons` | oggetto { classe → array di [Arma](#weapon) o oggetto { id arma → `null` o [Arma](#weapon) } } | Armi per classe (US o VC): un array sostituisce il loadout, un oggetto modifica le armi per `id` (`null` la toglie, un `id` nuovo la aggiunge). → classe US o VC (attuali: `assault`, `sniper`, `engineer`, `medic`, `grunt`, `sniper_vc`, `commander`, `mortar_vc`). |
 | `config.unitClasses` | oggetto { classe → [Classe della squadra US](#unit-class) } | Classi US: i campi scritti cambiano una classe esistente; un nome nuovo aggiunge una classe, che parte dalle statistiche dell'assalto e compare nel briefing (armi in `weapons`, immagine in `unitImages`). |
 | `config.enemyClasses` | oggetto { classe → [Classe VC](#enemy-class) } | Classi VC: i campi scritti cambiano una classe esistente; un nome nuovo aggiunge una classe, che parte dai valori del guerrigliero e compare in partita solo se inserita in una composizione (`vcMix`). |
@@ -526,6 +526,7 @@ Una campagna (`missions/campaigns/<nome>.json`, elencata in [`missions/campaigns
 | `tiers.<livello>.pressure` | intero | Variazione della pressione VC dopo la vittoria. |
 | `pressureVc` | intero ≥ 0 | VC in più per punto di pressione; default 1. |
 | `maxPressure` | intero ≥ 0 | Pressione massima; default 4. |
+| `extractionPressure` | intero | Variazione della pressione VC quando la missione si chiude con l'estrazione in elicottero (pareggio); default 1. |
 
 <a id="campaign-index"></a>
 
@@ -650,6 +651,20 @@ Valori attuali (dopo `config.json`) dei gruppi modificabili con `tuning` nella m
 {
   "length": 5,
   "fireTurns": 2
+}
+```
+
+### `EXTRACTION`
+
+```json
+{
+  "enabled": true,
+  "apCost": 1,
+  "minDist": 6,
+  "maxDist": 10,
+  "vcClearance": 3,
+  "delay": 2,
+  "noise": 8
 }
 ```
 

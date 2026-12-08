@@ -60,6 +60,12 @@ document
   );
 
 document
+  .getElementById("mob-btn-extract")
+  .addEventListener("click", () =>
+    document.getElementById("btn-extract").click(),
+  );
+
+document
   .getElementById("mob-btn-endturn")
   .addEventListener("click", () =>
     document.getElementById("btn-endturn").click(),
@@ -118,6 +124,8 @@ function objPanelHTML() {
       html += `<div class="obj-item"><div class="obj-dot" style="background:${obj.controlled ? "#44aa66" : "#f0c030"}"></div>${status}</div>`;
     });
   }
+  // Elicottero d'estrazione in arrivo o a terra (extraction.js)
+  html += extractionPanelHTML();
   return html;
 }
 
@@ -171,6 +179,8 @@ function updateWeatherPanel() {
 }
 
 function updateUI() {
+  // Selezionato un soldato: l'elicottero d'estrazione non lo è più
+  if (G.selectedUnit) G.heliSelected = false;
   invalidateQuickActions();
   invalidateUnitVisionCache();
   updateUnitList();
@@ -283,18 +293,36 @@ document.getElementById("btn-undo").addEventListener("click", () => {
   undoLastMove();
 });
 
+// Estrazione in elicottero (extraction.js): una sola per missione, si conferma
+document.getElementById("btn-extract").addEventListener("click", () => {
+  const u = G.selectedUnit;
+  if (!canCallExtraction(u)) return;
+  sfx("click");
+  askConfirm(t("confirm.extraction", { name: u.name, turns: EXTRACTION.delay }), () => callExtraction(u));
+});
+
+// Elicottero selezionato: decollo con conferma (extraction.js)
+document.getElementById("btn-takeoff").addEventListener("click", requestTakeoff);
+document
+  .getElementById("mob-btn-takeoff")
+  .addEventListener("click", requestTakeoff);
+
 // ── FINE TURNO (con conferma se restano AP) ────────────────────────────
+// Lo stesso riquadro sì/no serve anche ad altre conferme (askConfirm)
 const endTurnOverlay = document.getElementById("endturn-overlay");
+let _confirmAction = null;
+
+function askConfirm(msg, onYes) {
+  _confirmAction = onYes;
+  document.getElementById("endturn-msg").textContent = msg;
+  endTurnOverlay.classList.remove("hidden");
+}
 
 function requestEndTurn() {
   if (G.phase !== "player" || G.pendingDice || G.throwing) return;
   const withAp = G.units.filter((u) => u.alive && u.ap > 0).length;
   if (withAp > 0) {
-    document.getElementById("endturn-msg").textContent = t(
-      "confirm.end_turn_ap",
-      { n: withAp },
-    );
-    endTurnOverlay.classList.remove("hidden");
+    askConfirm(t("confirm.end_turn_ap", { n: withAp }), endPlayerTurn);
     return;
   }
   endPlayerTurn();
@@ -302,7 +330,9 @@ function requestEndTurn() {
 
 function closeEndTurnConfirm(confirmed) {
   endTurnOverlay.classList.add("hidden");
-  if (confirmed) endPlayerTurn();
+  const action = _confirmAction;
+  _confirmAction = null;
+  if (confirmed && action) action();
 }
 
 document.getElementById("btn-endturn").addEventListener("click", requestEndTurn);
@@ -344,6 +374,7 @@ const HOTKEY_HELP = [
     [["L"], "reload"],
     [["H"], "first_aid"],
     [["U", "Ctrl+Z"], "undo"],
+    [["E"], "extract"],
     [["Esc"], "cancel"],
     [["Enter"], "end_turn"],
   ]],
@@ -444,6 +475,10 @@ document.addEventListener("keydown", (e) => {
       break;
     case "h":
       if (canFirstAid(u)) document.getElementById("btn-firstaid").click();
+      break;
+    case "e":
+      if (canCallExtraction(u)) document.getElementById("btn-extract").click();
+      else if (canTakeoff()) requestTakeoff();
       break;
     case "enter":
       // preventDefault: evita il doppio click nativo se un bottone ha il focus

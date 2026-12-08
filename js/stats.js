@@ -24,6 +24,8 @@ function newMissionStats() {
     noiseAlerts: 0, vcNoiseAlerts: 0, spotted: 0, unnoticed: 0,
     // Guerriglia VC (guerrilla.js)
     tunnelDives: 0, tunnelEmerges: 0, tunnelsSealed: 0, trapsPlanted: 0,
+    // Estrazione in elicottero (extraction.js): chiamate, soldati a bordo
+    extractionCalled: 0, extracted: 0,
   };
 }
 
@@ -71,9 +73,11 @@ function remainingAmmo() {
 
 const _pct = (a, b) => (b > 0 ? Math.round((a / b) * 100) : null);
 
-function missionSummary(win) {
+// draw: missione chiusa con l'estrazione in elicottero (extraction.js)
+function missionSummary(win, draw = false) {
   const s = { ...newMissionStats(), ...missionStats() };
-  const alive = G.units.filter((u) => u.alive);
+  const alive = G.units.filter(unitSurvived);
+  const missing = G.units.filter((u) => u.missing).length;
   const ammo = remainingAmmo();
   return {
     date: new Date().toISOString().slice(0, 16).replace("T", " "),
@@ -81,10 +85,12 @@ function missionSummary(win) {
     mission: G.missionType,
     night: !!G.missionState?.night,
     win,
+    result: win ? "win" : draw ? "draw" : "loss",
     turns: G.turn,
     squad: G.units.map((u) => u.cls),
     survivors: alive.length,
-    kia: G.units.length - alive.length,
+    missing,
+    kia: G.units.length - alive.length - missing,
     vcKilled: G.enemies.filter((e) => !e.alive).length,
     vcTotal: G.enemies.length,
     hpLeftPct: _pct(
@@ -129,6 +135,7 @@ function historyAggregate(h) {
   return {
     n,
     wins: h.filter((x) => x.win).length,
+    draws: h.filter((x) => x.result === "draw").length,
     turns: (sum("turns") / n).toFixed(1),
     kia: (sum("kia") / n).toFixed(1),
     usAcc: _pct(sum("usHits"), sum("usShots")),
@@ -147,7 +154,7 @@ function summaryRows(s, agg) {
   const rows = [
     [t("stats.sec_mission"), [
       [t("stats.turns"), s.turns],
-      [t("stats.survivors"), `${s.survivors}/${s.squad.length}`],
+      [t("stats.survivors"), `${s.survivors}/${s.squad.length}${s.missing ? ` · ${t("stats.missing")} ${s.missing}` : ""}`],
       [t("stats.vc_killed"), `${s.vcKilled}/${s.vcTotal}`],
       [t("stats.hp_left"), s.hpLeftPct == null ? "—" : `${s.hpLeftPct}%`],
     ]],
@@ -194,7 +201,7 @@ function summaryRows(s, agg) {
   ];
   if (agg)
     rows.push([t("stats.sec_history", { n: agg.n }), [
-      [t("stats.wins"), `${agg.wins}/${agg.n}`],
+      [t("stats.wins"), `${agg.wins}/${agg.n}${agg.draws ? ` · ${t("stats.draws")} ${agg.draws}` : ""}`],
       [t("stats.avg_turns_kia"), `${agg.turns} · ${agg.kia}`],
       [t("stats.avg_us_acc"), agg.usAcc == null ? "—" : `${agg.usAcc}% (${t("stats.expected")} ${agg.usExp}%)`],
       [t("stats.avg_vc_acc"), agg.vcAcc == null ? "—" : `${agg.vcAcc}% (${t("stats.expected")} ${agg.vcExp}%)`],
@@ -217,7 +224,7 @@ function summaryHTML(rows) {
 // Testo da copiare: riepilogo leggibile + dati grezzi della missione
 function summaryText(rows, summary) {
   const lines = [
-    `VIETNAM '68 — ${summary.map} · ${summary.mission}${summary.night ? " · night" : ""} · ${summary.win ? "WIN" : "LOSS"} · ${summary.date}`,
+    `VIETNAM '68 — ${summary.map} · ${summary.mission}${summary.night ? " · night" : ""} · ${(summary.result || (summary.win ? "win" : "loss")).toUpperCase()} · ${summary.date}`,
   ];
   for (const [title, items] of rows) {
     lines.push(`\n[${title}]`);
@@ -253,7 +260,7 @@ function copyTextFallback(text) {
 function renderMissionStats(win, opts = {}) {
   const el = document.getElementById("go-stats");
   if (!el) return;
-  const summary = missionSummary(win);
+  const summary = missionSummary(win, !!opts.draw);
   const history =
     opts.history === false ? loadStatsHistory() : saveStatsHistory(summary);
   const rows = summaryRows(summary, historyAggregate(history));

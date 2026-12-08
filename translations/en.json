@@ -59,6 +59,10 @@
     "first_aid_used": "🩹 First aid used",
     "first_aid_mobile": "Patch up",
     "undo_mobile": "Undo",
+    "extract": "🚁 Call extraction ({ap}AP, once per mission)",
+    "extract_mobile": "Extraction",
+    "takeoff": "🚁 Lift off",
+    "takeoff_mobile": "Lift off",
     "more_mobile": "More",
     "attack_with": "Attack · {weapon}"
   },
@@ -84,6 +88,7 @@
     "sec_mission": "Mission",
     "turns": "Turns",
     "survivors": "Survivors",
+    "missing": "missing",
     "vc_killed": "VC killed",
     "hp_left": "HP left (survivors)",
     "sec_us_fire": "Squad fire",
@@ -123,6 +128,7 @@
     "spotting": "Spotted / went unnoticed",
     "sec_history": "Last {n} missions",
     "wins": "Wins",
+    "draws": "extractions",
     "avg_turns_kia": "Avg turns · avg KIA",
     "avg_us_acc": "Squad accuracy",
     "avg_vc_acc": "VC accuracy",
@@ -219,6 +225,9 @@
   "confirm": {
     "abort_mission": "Are you sure you want to abort the mission and return to the menu?",
     "end_turn_ap": "{n} unit(s) still have AP left. End the turn anyway?",
+    "extraction": "{name} radios for extraction. It can be done only once: the helicopter lands in {turns} turns and waits until you order it to lift off. The mission ends in a draw and whoever doesn't get on board is missing. Confirm?",
+    "takeoff": "The helicopter lifts off with {n} on board: the whole squad is out and the mission ends in a draw. Confirm?",
+    "takeoff_missing": "The helicopter lifts off with {n} on board. The soldiers left on the ground ({missing}) will be missing and the mission ends in a draw. Confirm?",
     "yes": "✓ YES",
     "no": "✕ NO"
   },
@@ -346,6 +355,7 @@
     "reload": "Reload",
     "first_aid": "First aid",
     "undo": "Undo last move",
+    "extract": "Call helicopter extraction; with the helicopter selected: lift off",
     "cancel": "Cancel current action",
     "end_turn": "End turn (in the prompt: Enter yes, Esc no)",
     "mouse_left": "Left click",
@@ -383,7 +393,9 @@
     "win_title": "MISSION ACCOMPLISHED",
     "lose_title": "MISSION FAILED",
     "win_desc": "Operation concluded successfully. Turn {turn}. VC eliminated: {vc}. Survivors: {survive}/4.",
-    "lose_desc": "The squad has been wiped out. Turn {turn}. VC eliminated before the end: {vc}."
+    "lose_desc": "The squad has been wiped out. Turn {turn}. VC eliminated before the end: {vc}.",
+    "draw_title": "EXTRACTED",
+    "draw_desc": "The helicopter took the squad out: mission not accomplished, but not lost either. Turn {turn}. VC eliminated: {vc}. Extracted: {survive}. Missing: {missing}."
   },
 
   "tabs": {
@@ -415,6 +427,13 @@
     "unit_eliminated": "{name} ELIMINATED",
     "pilot_found": "{name} found the PILOT! Bring him to extraction.",
     "pilot_extracted": "PILOT EXTRACTED! Mission complete!",
+    "extraction_called": "🚁 {name} on the radio: extraction requested, LZ at ({col},{row}). Helicopter in {turns} T.",
+    "extraction_no_lz": "🚁 No reachable landing zone: extraction impossible.",
+    "extraction_eta": "🚁 Helicopter inbound: lands in {turns} T.",
+    "extraction_landed": "🚁 The helicopter has landed on the LZ ({col},{row}): it waits until you order it to lift off. The rotor noise draws the VC in!",
+    "extraction_boarded": "🚁 {name} is on board ({n}).",
+    "extraction_departed": "🚁 The helicopter lifts off with the whole squad ({n}).",
+    "extraction_departed_missing": "🚁 The helicopter lifts off with {n} on board. Missing on the ground: {missing}.",
     "pilot_dropped": "{name} is down: the PILOT is on the ground. Reach him with another soldier.",
     "zone_scouted": "Zone {label} scouted!",
     "objective_held": "Objective \"{label}\" held for {held}/{total} turns",
@@ -588,7 +607,18 @@
     "pilot_found": "Pilot: found — bring to LZ",
     "pilot_extracted": "Pilot: EXTRACTED ✓",
     "hold_controlled": "{label}: {held}/{total}T (HELD)",
-    "hold_uncontrolled": "{label}: {held}/{total}T"
+    "hold_uncontrolled": "{label}: {held}/{total}T",
+    "extraction_eta": "Extraction: helicopter in {turns} T",
+    "extraction_landed": "Extraction: helicopter on the ground · on board {n}"
+  },
+
+  "extraction": {
+    "heli": "Helicopter",
+    "lz": "Landing zone ({col},{row})",
+    "aboard": "On board ({n}): {names}",
+    "aboard_short": "on board {n}",
+    "hint_takeoff": "Lift off whenever you want: whoever stays on the ground will be missing.",
+    "hint_empty": "Nobody on board: bring a soldier to the LZ to be able to lift off."
   },
 
   "unit_panel": {
@@ -665,6 +695,7 @@
     "replacement": "+ Replacement ({n} RP)",
     "memorial": "✝ WALL OF THE FALLEN ({n})",
     "fallen_line": "fell in {op} · missions {missions} · kills {kills}",
+    "missing_line": "missing in {op} · missions {missions} · kills {kills}",
     "start_op": "▶ START OPERATION",
     "resume_op": "▶ RESUME OPERATION (turn {turn})",
     "rest": "⏸ REST: the wounded recover one operation",
@@ -676,12 +707,14 @@
     "debrief_win": "OPERATION ACCOMPLISHED",
     "debrief_loss": "OPERATION FAILED",
     "debrief_retreat": "RETREAT",
+    "debrief_extracted": "HELICOPTER EXTRACTION",
     "outcome": {
       "fit": "unhurt",
       "light": "wounded, out {n} op.",
       "severe": "badly wounded, out {n} op.",
       "medevac": "medevaced, out {n} op.",
-      "kia": "✝ killed in action"
+      "kia": "✝ killed in action",
+      "mia": "? missing, left behind"
     },
     "deb_line": "+{xp} XP · {kills} kills",
     "promoted": "▲ promoted to {rank}",

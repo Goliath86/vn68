@@ -231,7 +231,20 @@ For each map you can choose from the available mission types:
 | **Pilot Rescue** | Explore the map to locate the downed pilot and escort him to the extraction point |
 | **Capture Objective** | Occupy and hold a position for N consecutive turns |
 
-The game ends in **victory** when the objective is completed, or **defeat** if the entire squad is eliminated.
+The game ends in **victory** when the objective is completed, or **defeat** if the entire squad is eliminated. With the **helicopter extraction** it ends in a **draw**.
+
+#### Helicopter extraction (draw)
+
+When things look desperate, the **🚁** button (`E` key) has the selected soldier radio for a helicopter. It costs **1 AP** and can be done **once per mission**, after a confirmation. It is not available in the training lessons.
+
+- The game picks a random **landing zone (LZ)** on open ground (clearing, trail, street, plaza): **6–10 tiles** from the squad's center, reachable on foot and away from visible VC. If there is none, the search widens. The LZ is marked with a green **H**, visible through the fog too.
+- The helicopter **lands after 2 turns**, at the start of the player turn, and **waits until you order it to lift off**. The rotor is loud: on landing, VC within **8 tiles** are alerted and turn toward the LZ.
+- While the helicopter is down, a soldier who enters the LZ **boards** and leaves the map. Anyone already standing on the LZ when it lands boards at once.
+- **Lift-off**: select the helicopter, by clicking it on the map or through its card at the bottom of the squad list, and press **🚁 Lift off** (or `E`), which asks for confirmation. At least one soldier must be on board. If the selected soldier can reach the LZ, clicking the helicopter makes that soldier board: to select the helicopter use the squad card. It lifts off by itself when nobody is left alive on the ground.
+- On lift-off the mission ends in a **draw** ("EXTRACTED"): neither won nor lost, and whoever stayed on the ground is **missing**. If the squad completes the objective in the meantime, the victory stands.
+- On the map the LZ label shows the turns until arrival, then the soldiers on board. The objective panel shows the same.
+
+The numbers are in `EXTRACTION` (`js/extraction.js`): distances, delay, noise and cost. A map can change them with `tuning` (e.g. `{ "EXTRACTION": { "delay": 3 } }`); `"enabled": false` removes the option.
 
 #### Pilot Rescue — Hidden Position
 
@@ -354,6 +367,7 @@ The **🎖 Campaign** card in the menu leads to a series of operations played by
 | Wounded (HP ≤ 60%) | out for 1 operation |
 | Badly wounded (HP < 30% or still bleeding) | out for 2 operations |
 | Fallen | dead for good (wall of the fallen); in a **won** mission there is a 1-in-3 chance he is medevaced instead, out for 3 operations |
+| Missing (left on the ground at a helicopter extraction) | lost for good, like the fallen (wall of the fallen) |
 
 Soldiers left at HQ recover one operation of convalescence each time the platoon plays one.
 
@@ -383,6 +397,8 @@ Perks: **Steady hand** (+1 ATK on overwatch, Sniper), **Tough** (+2 HP), **Quiet
 Supplies can be returned until the operation starts.
 
 **Defeat and retreat.** A failed mission can be retried, but the fallen stay fallen. Leaving the mission with ⌂ is a **retreat**: it counts as a failed mission, soldiers come back as they were at the last save, with no XP or RP. The campaign is won after the last operation and lost when, counting the wounded and the replacements you can pay for, you cannot field 4 soldiers.
+
+**Helicopter extraction.** A mission ended with the [extraction](#helicopter-extraction-draw) counts as failed: no victory RP and the operation must be replayed. The extracted soldiers come back with their wounds and earn XP as in a defeat; the missing are lost (−1 RP each, like the fallen). On top of that **VC pressure rises by 1** (rule `extractionPressure`).
 
 **Mission choices and VC pressure.** In the **Dynamic campaign** (generated from the seed, on procedural maps) each operation offers three missions: **easy** (−2 VC, 2 RP), **normal** (3 RP), **hard** (+2 VC, 5 RP). Winning an easy one raises the **VC pressure** by 1 (up to 4), a hard one lowers it: each pressure point adds a VC to the following missions. The VC grow stronger operation after operation anyway.
 
@@ -640,6 +656,7 @@ Game sounds (victory, death, movement, etc.) can also be replaced with custom au
 - If a file fails to load, the game falls back to the synthesized sound automatically
 - `birds` = flock of birds rising from the jungle: it has no synthesized sound. Even when not listed it looks for `assets/birds.mp3`; if the file is missing (or the value is `""`) it stays silent
 - `mortar` = launch of the VC mortarman's round, `incoming` = the squad's "INCOMING!" shout before impact. Even when not listed they look for `assets/mortar.mp3` and `assets/incoming.mp3`; if the file is missing you hear a synthesized thump and whistle. The explosion is the mortar weapon's `sound`
+- `helicopter` = the extraction helicopter landing and lifting off. Even when not listed it looks for `assets/helicopter.mp3`; if the file is missing it stays silent
 
 ### Mission-Specific Sound Effects
 
@@ -814,6 +831,7 @@ Keyboard shortcuts are active only during the **player phase** and when no dice 
 | `C` | Stance |
 | `L` | Reload |
 | `H` | First aid (once per mission) |
+| `E` | Call helicopter extraction (once per mission, with confirmation); with the helicopter selected: lift off |
 | `Enter` | End turn (in the confirmation dialog: confirm) |
 | `Esc` | Cancel current mode (in the confirmation dialog: cancel) |
 | `U` / `Ctrl+Z` | Undo last move |

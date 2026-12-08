@@ -99,6 +99,8 @@ function unitStatusChips(u, def) {
 
 function updateSelInfo() {
   const u = G.selectedUnit;
-  document.getElementById("sel-info").innerHTML = selInfoHTML(u);
-  document.getElementById("mob-sel-info").innerHTML = selInfoHTML(u);
+  // Elicottero d'estrazione selezionato (extraction.js)
+  const html = heliSelected() ? heliInfoHTML() : selInfoHTML(u);
+  document.getElementById("sel-info").innerHTML = html;
+  document.getElementById("mob-sel-info").innerHTML = html;
 }

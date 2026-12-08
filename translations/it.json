@@ -59,6 +59,10 @@
     "first_aid_used": "🩹 Primo soccorso usato",
     "first_aid_mobile": "Medicarsi",
     "undo_mobile": "Annulla",
+    "extract": "🚁 Richiedi estrazione ({ap}AP, una volta per missione)",
+    "extract_mobile": "Estrazione",
+    "takeoff": "🚁 Decolla",
+    "takeoff_mobile": "Decolla",
     "more_mobile": "Altro",
     "attack_with": "Attacca · {weapon}"
   },
@@ -84,6 +88,7 @@
     "sec_mission": "Missione",
     "turns": "Turni",
     "survivors": "Sopravvissuti",
+    "missing": "dispersi",
     "vc_killed": "VC eliminati",
     "hp_left": "HP rimasti (sopravvissuti)",
     "sec_us_fire": "Fuoco della squadra",
@@ -123,6 +128,7 @@
     "spotting": "Avvistato / passato inosservato",
     "sec_history": "Ultime {n} missioni",
     "wins": "Vittorie",
+    "draws": "estrazioni",
     "avg_turns_kia": "Turni medi · caduti medi",
     "avg_us_acc": "Precisione squadra",
     "avg_vc_acc": "Precisione VC",
@@ -219,6 +225,9 @@
   "confirm": {
     "abort_mission": "Sei sicuro di voler abbandonare la missione e tornare al menu?",
     "end_turn_ap": "{n} unità hanno ancora AP disponibili. Terminare comunque il turno?",
+    "extraction": "{name} chiama l'estrazione via radio. Si può fare una sola volta: l'elicottero atterra fra {turns} turni e aspetta finché non lo fai decollare. La missione si chiude in pareggio e chi non sale a bordo è disperso. Confermi?",
+    "takeoff": "L'elicottero decolla con {n} a bordo: la squadra è al completo e la missione finisce in pareggio. Confermi?",
+    "takeoff_missing": "L'elicottero decolla con {n} a bordo. I soldati rimasti a terra ({missing}) saranno dispersi e la missione finisce in pareggio. Confermi?",
     "yes": "✓ SÌ",
     "no": "✕ NO"
   },
@@ -352,6 +361,7 @@
     "reload": "Ricarica",
     "first_aid": "Primo soccorso",
     "undo": "Annulla l'ultimo movimento",
+    "extract": "Richiedi l'estrazione in elicottero; con l'elicottero selezionato: decolla",
     "cancel": "Annulla l'azione in corso",
     "end_turn": "Fine turno (nella conferma: Invio sì, Esc no)",
     "mouse_left": "Click sinistro",
@@ -389,7 +399,9 @@
     "win_title": "MISSIONE COMPIUTA",
     "lose_title": "MISSIONE FALLITA",
     "win_desc": "Operazione conclusa con successo. Turno {turn}. VC eliminati: {vc}. Sopravvissuti: {survive}/4.",
-    "lose_desc": "La squadra è stata annientata. Turno {turn}. VC eliminati prima della fine: {vc}."
+    "lose_desc": "La squadra è stata annientata. Turno {turn}. VC eliminati prima della fine: {vc}.",
+    "draw_title": "ESTRATTI",
+    "draw_desc": "L'elicottero ha portato via la squadra: missione non compiuta, ma nemmeno persa. Turno {turn}. VC eliminati: {vc}. Estratti: {survive}. Dispersi: {missing}."
   },
 
   "tabs": {
@@ -421,6 +433,13 @@
     "unit_eliminated": "{name} ELIMINATO",
     "pilot_found": "{name} ha trovato il PILOTA! Portalo all'estrazione.",
     "pilot_extracted": "PILOTA ESTRATTO! Missione completata!",
+    "extraction_called": "🚁 {name} alla radio: estrazione richiesta, LZ in ({col},{row}). Elicottero fra {turns} T.",
+    "extraction_no_lz": "🚁 Nessuna zona d'atterraggio raggiungibile: estrazione impossibile.",
+    "extraction_eta": "🚁 Elicottero in arrivo: atterra fra {turns} T.",
+    "extraction_landed": "🚁 L'elicottero è atterrato sulla LZ ({col},{row}): aspetta finché non lo fai decollare. Il rumore del rotore richiama i VC!",
+    "extraction_boarded": "🚁 {name} è a bordo ({n}).",
+    "extraction_departed": "🚁 L'elicottero decolla con tutta la squadra ({n}).",
+    "extraction_departed_missing": "🚁 L'elicottero decolla con {n} a bordo. Dispersi a terra: {missing}.",
     "pilot_dropped": "{name} è caduto: il PILOTA è rimasto a terra. Raggiungilo con un altro soldato.",
     "zone_scouted": "Zona {label} rilevata!",
     "objective_held": "Obiettivo \"{label}\" tenuto per {held}/{total} turni",
@@ -594,7 +613,18 @@
     "pilot_found": "Pilota: trovato — porta all'LZ",
     "pilot_extracted": "Pilota: ESTRATTO ✓",
     "hold_controlled": "{label}: {held}/{total}T (OCCUPATO)",
-    "hold_uncontrolled": "{label}: {held}/{total}T"
+    "hold_uncontrolled": "{label}: {held}/{total}T",
+    "extraction_eta": "Estrazione: elicottero fra {turns} T",
+    "extraction_landed": "Estrazione: elicottero a terra · a bordo {n}"
+  },
+
+  "extraction": {
+    "heli": "Elicottero",
+    "lz": "Zona d'atterraggio ({col},{row})",
+    "aboard": "A bordo ({n}): {names}",
+    "aboard_short": "a bordo {n}",
+    "hint_takeoff": "Decolla quando vuoi: chi resta a terra sarà disperso.",
+    "hint_empty": "Nessuno a bordo: porta un soldato sulla LZ per poter decollare."
   },
 
   "unit_panel": {
@@ -671,6 +701,7 @@
     "replacement": "+ Rimpiazzo ({n} PR)",
     "memorial": "✝ MURO DEI CADUTI ({n})",
     "fallen_line": "caduto in {op} · missioni {missions} · uccisioni {kills}",
+    "missing_line": "disperso in {op} · missioni {missions} · uccisioni {kills}",
     "start_op": "▶ INIZIA OPERAZIONE",
     "resume_op": "▶ RIPRENDI OPERAZIONE (turno {turn})",
     "rest": "⏸ RIPOSO: i feriti recuperano un'operazione",
@@ -682,12 +713,14 @@
     "debrief_win": "OPERAZIONE COMPIUTA",
     "debrief_loss": "OPERAZIONE FALLITA",
     "debrief_retreat": "RITIRATA",
+    "debrief_extracted": "ESTRAZIONE IN ELICOTTERO",
     "outcome": {
       "fit": "illeso",
       "light": "ferito, fuori {n} op.",
       "severe": "ferito grave, fuori {n} op.",
       "medevac": "evacuato in elicottero, fuori {n} op.",
-      "kia": "✝ caduto in azione"
+      "kia": "✝ caduto in azione",
+      "mia": "? disperso, rimasto a terra"
     },
     "deb_line": "+{xp} XP · {kills} uccisioni",
     "promoted": "▲ promosso {rank}",

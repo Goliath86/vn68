@@ -67,7 +67,7 @@ function useMission(data) {
 // alle costanti di bilanciamento (numeri e array sostituiti, oggetti uniti).
 // A ogni avvio o ripresa si torna prima ai valori di partenza, così una
 // missione non lascia i suoi parametri alla successiva.
-const TUNABLES = () => ({ VC_TACTICS, STANCES, MELEE, ARTILLERY, NAPALM, ENEMY_CLASSES, VC_MIX });
+const TUNABLES = () => ({ VC_TACTICS, STANCES, MELEE, ARTILLERY, NAPALM, EXTRACTION, ENEMY_CLASSES, VC_MIX });
 let _tuningDefaults = null;
 
 function applyMissionTuning(md) {
@@ -100,6 +100,7 @@ function startGame(
   G.units = [];
   G.enemies = [];
   G.selectedUnit = null;
+  G.heliSelected = false;
   G.actionMode = null;
   G.throwing = false;
   G.overwatchList = [];
@@ -353,7 +354,9 @@ function checkGameOver() {
   const liveUnits = G.units.filter((u) => u.alive).length;
 
   if (liveUnits === 0) {
-    showGameOver(false);
+    // Qualcuno è già sull'elicottero d'estrazione: decolla (pareggio)
+    if (extractionState()?.aboard?.length) extractionDepart();
+    else showGameOver(false);
     return;
   }
 
@@ -361,33 +364,38 @@ function checkGameOver() {
 }
 
 /**
- * Function to display a game over overlay to the player in case of victory or defeat
+ * Fine missione: result = true (vittoria), false (sconfitta) o "draw"
+ * (estrazione in elicottero, né vinta né persa: extraction.js)
  */
-function showGameOver(win) {
+function showGameOver(result) {
   // Una sola volta: il riepilogo aggiorna lo storico delle statistiche
   if (G.phase === "gameover") return;
   G.phase = "gameover";
+  const draw = result === "draw";
+  const win = result === true;
+  // Chi è sull'elicottero torna nella squadra; nel pareggio gli altri sono dispersi
+  extractionSettle(draw);
   clearSave();
-  sfx(win ? "victory" : "defeat");
+  sfx(win ? "victory" : draw ? "turn_end" : "defeat");
   ambientStop();
   const el = document.getElementById("gameover-overlay");
   const title = document.getElementById("go-title");
   const desc = document.getElementById("go-desc");
   el.classList.remove("hidden");
-  title.className = win ? "win" : "lose";
-  title.textContent = win ? t("gameover.win_title") : t("gameover.lose_title");
+  const key = win ? "win" : draw ? "draw" : "lose";
+  title.className = key;
+  title.textContent = t(`gameover.${key}_title`);
   const vc = G.enemies.filter((e) => !e.alive).length;
-  const survive = G.units.filter((u) => u.alive).length;
-  desc.textContent = win
-    ? t("gameover.win_desc", { turn: G.turn, vc, survive })
-    : t("gameover.lose_desc", { turn: G.turn, vc });
+  const survive = G.units.filter(unitSurvived).length;
+  const missing = G.units.filter((u) => u.missing).length;
+  desc.textContent = t(`gameover.${key}_desc`, { turn: G.turn, vc, survive, missing });
   // Riepilogo statistico della missione (js/stats.js); le lezioni del
   // tutorial non entrano nello storico
-  renderMissionStats(win, { history: !G.mapData?.tutorial });
+  renderMissionStats(win, { history: !G.mapData?.tutorial, draw });
   // Tutorial: lezione superata e bottone per la successiva (tutorial.js)
   tutorialGameOver(win);
   // Campagna: plotone aggiornato, il bottone porta al debriefing (campaign.js)
-  campaignGameOver(win);
+  campaignGameOver(win, { extracted: draw });
   render();
 }
 
@@ -432,6 +440,7 @@ function endPlayerTurn() {
     }
     checkVictory();
   }
+  if (G.phase === "gameover") return;
 
   sfx("turn_end");
   log(t("log.player_turn_end"), "turn");

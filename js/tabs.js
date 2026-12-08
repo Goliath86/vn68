@@ -33,7 +33,7 @@ document
   .addEventListener("click", collapseSheet);
 
 // Bottoni quick bar (e menu ⋯) → delegano ai corrispondenti desktop
-["move", "special", "rotate", "stance", "endturn", "firstaid", "undo"].forEach(
+["move", "special", "rotate", "stance", "endturn", "firstaid", "undo", "extract", "takeoff"].forEach(
   (action) => {
     document.getElementById("qb-" + action).addEventListener("click", () => {
       document.getElementById("btn-" + action).click();
@@ -246,6 +246,7 @@ function updateIconActions(u, hasUnit, isPlayer, inPick) {
     ],
     ["firstaid", canFirstAid(u), t("buttons.first_aid"), false, "🩹"],
     ["undo", canUndoMove(), t("buttons.undo_move"), false, "↶"],
+    ["extract", canCallExtraction(u), t("buttons.extract", { ap: EXTRACTION.apCost }), false, "🚁"],
   ];
   [
     ["btn-", "icon-actions", true],
@@ -294,6 +295,8 @@ function updateQuickMoreMenu(u, inPick) {
     ["reload", !!u && canReload(u) && !reloadOnAttack],
     ["firstaid", canFirstAid(u)],
     ["undo", canUndoMove()],
+    ["extract", canCallExtraction(u)],
+    ["takeoff", canTakeoff()],
   ];
   let any = false;
   for (const [id, avail] of items) {
@@ -395,6 +398,15 @@ function updateActionButtons() {
       }
     });
   });
+
+  // Elicottero d'estrazione selezionato: bottone Decolla (extraction.js);
+  // visibile anche senza nessuno a bordo, ma disattivato
+  for (const id of ["btn-takeoff", "mob-btn-takeoff"]) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    el.style.display = heliSelected() ? "" : "none";
+    el.disabled = !canTakeoff();
+  }
 
   // Azioni secondarie (rotazione, postura, primo soccorso, annulla) e schede armi
   updateIconActions(u, hasUnit, isPlayer, inPick);

@@ -342,6 +342,10 @@ function renderMap(animFrame = false) {
   // anche nell'oscurità (il fumo del relitto si vede da lontano)
   renderTileAnimations(ctx, ts);
 
+  // Zona d'atterraggio ed elicottero d'estrazione (extraction.js), sempre
+  // visibili: la squadra sa dove sono
+  renderExtraction(ctx, ts);
+
   // Unità nemiche (nascoste nella nebbia)
   for (const e of G.enemies) {
     if (!e.alive) continue;
@@ -380,7 +384,8 @@ function renderMap(animFrame = false) {
 
   // Unità alleate
   for (const u of G.units) {
-    if (!u.alive) continue;
+    // Estratti: tornano nell'elenco a fine partita, ma sono sull'elicottero
+    if (!u.alive || u.extracted) continue;
     const pose = unitAnimPose(u);
     const { x, y } = pieceScreenPos(u, pose, ts);
     const isSelected = G.selectedUnit && G.selectedUnit.id === u.id;

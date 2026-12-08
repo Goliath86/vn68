@@ -107,4 +107,10 @@ function updateUnitList() {
   const mel = document.getElementById("mob-unit-list");
   mel.innerHTML = "";
   G.units.forEach((u) => mel.appendChild(makeUnitCard(u, true)));
+
+  // Elicottero d'estrazione a terra: scheda selezionabile (extraction.js)
+  if (heliOnGround() && G.phase !== "gameover") {
+    el.appendChild(makeHeliCard());
+    mel.appendChild(makeHeliCard());
+  }
 }

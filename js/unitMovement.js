@@ -105,6 +105,15 @@ async function _moveUnit(unit, toCol, toRow, apCost) {
     checkVictory();
   }
 
+  // Zona d'atterraggio con l'elicottero a terra: sale a bordo e lascia la
+  // mappa (extraction.js); niente agguati né annullamento
+  if (G.phase === "player" && extractionTryBoard(unit)) {
+    G.lastMove = null;
+    updateUI();
+    render();
+    return;
+  }
+
   // Annullabile solo se il movimento non ha rivelato nuovi nemici
   // né cambiato lo stato della missione (pilota, zone ricognite, estrazione)
   if (G.fowEnabled) recomputeVisibility();

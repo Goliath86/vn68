@@ -46,7 +46,7 @@ The JSON Schemas in `schemas/` give suggestions, descriptions and checks while t
 | `tileSize` | number | (informative) tile side in pixels. |
 | `image` | text | Background image in `missions/`, or in the mod folder (replaces the drawn tiles). → file in `missions/`. |
 | `ambient` | text | Ambient music looping during the game. → file path from the game folder (in a mod and its maps: from the mod folder). |
-| `sounds` | object { effect → text } | Map sound effects (override `config.json`). Keys: `move`, `stance`, `hit`, `death`, `miss`, `ambush`, `demolition`, `disarm`, `melee`, `reload`, `heal`, `overwatch`, `spawn`, `turn_end`, `victory`, `defeat`, `click`, `jet`, `napalm`, `birds`, `mortar`, `incoming`. |
+| `sounds` | object { effect → text } | Map sound effects (override `config.json`). Keys: `move`, `stance`, `hit`, `death`, `miss`, `ambush`, `demolition`, `disarm`, `melee`, `reload`, `heal`, `overwatch`, `spawn`, `turn_end`, `victory`, `defeat`, `click`, `jet`, `napalm`, `birds`, `mortar`, `incoming`, `helicopter`. |
 | `tileTypes` | object { character → [Tile type](#tile) } | **Required.** Tile types by grid character. |
 | `grid` | array of text or array of text | **Required.** Map rows: strings (`"JJCCT…"`) or arrays of `tileTypes` characters. |
 | `playerStart` | array of tile `{ col, row }` | Squad start positions. |
@@ -141,7 +141,7 @@ The JSON Schemas in `schemas/` give suggestions, descriptions and checks while t
 | `vcMix` | object { VC class → number ≥ 0 } | Composition of the initial deployment and, without `ambushMix`, of the ambush; weights per VC class. Default `{ "grunt": 3, "sniper_vc": 1, "commander": 1 }`. → VC class (current: `grunt`, `sniper_vc`, `commander`, `mortar_vc`). |
 | `ambushMix` | object { VC class → number ≥ 0 } | Ambush composition; default `{ "grunt": 2, "sniper_vc": 1, "commander": 1 }`. → VC class (current: `grunt`, `sniper_vc`, `commander`, `mortar_vc`). |
 | `reinforcementMix` | object { VC class → number ≥ 0 } | Reinforcement composition; default `{ "grunt": 1 }`. → VC class (current: `grunt`, `sniper_vc`, `commander`, `mortar_vc`). |
-| `tuning` | object { group → any } | Balance parameters for this mission, deep-merged into the game values (numbers and arrays replaced, objects merged), e.g. `{ "VC_TACTICS": { "holdChance": 0.8 } }`. → balance group (see [tuning](#tuning)) (current: `VC_TACTICS`, `STANCES`, `MELEE`, `ARTILLERY`, `NAPALM`, `ENEMY_CLASSES`, `VC_MIX`). |
+| `tuning` | object { group → any } | Balance parameters for this mission, deep-merged into the game values (numbers and arrays replaced, objects merged), e.g. `{ "VC_TACTICS": { "holdChance": 0.8 } }`. → balance group (see [tuning](#tuning)) (current: `VC_TACTICS`, `STANCES`, `MELEE`, `ARTILLERY`, `NAPALM`, `EXTRACTION`, `ENEMY_CLASSES`, `VC_MIX`). |
 | `translations` | object { language → [Texts of one language](#translations) } | Texts per language (`it`, `en`). |
 | `tutorial` | [Training lesson](#tutorial) |  |
 
@@ -292,7 +292,7 @@ Fields written by the game, accepted without warnings: `name`, `desc`, `specialL
 | `unitImages.<class>.stand` | text | Standing (also for the stances not given). → file path from the game folder (in a mod and its maps: from the mod folder). |
 | `unitImages.<class>.crouch` | text | Crouching. → file path from the game folder (in a mod and its maps: from the mod folder). |
 | `unitImages.<class>.prone` | text | Prone. → file path from the game folder (in a mod and its maps: from the mod folder). |
-| `sounds` | object { effect → text } | Sound effects; without them, synthesized sounds. `birds` (flock rising from the jungle) has no synthesized sound: by default it looks for `assets/birds.mp3` and stays silent if it is missing. `mortar` (VC mortar round launch) and `incoming` (the squad's "INCOMING!" shout before impact) look for `assets/mortar.mp3` and `assets/incoming.mp3` by default; if missing, a synthesized thump and whistle. Keys: `move`, `stance`, `hit`, `death`, `miss`, `ambush`, `demolition`, `disarm`, `melee`, `reload`, `heal`, `overwatch`, `spawn`, `turn_end`, `victory`, `defeat`, `click`, `jet`, `napalm`, `birds`, `mortar`, `incoming`. |
+| `sounds` | object { effect → text } | Sound effects; without them, synthesized sounds. `birds` (flock rising from the jungle) has no synthesized sound: by default it looks for `assets/birds.mp3` and stays silent if it is missing. `mortar` (VC mortar round launch) and `incoming` (the squad's "INCOMING!" shout before impact) look for `assets/mortar.mp3` and `assets/incoming.mp3` by default; if missing, a synthesized thump and whistle. Keys: `move`, `stance`, `hit`, `death`, `miss`, `ambush`, `demolition`, `disarm`, `melee`, `reload`, `heal`, `overwatch`, `spawn`, `turn_end`, `victory`, `defeat`, `click`, `jet`, `napalm`, `birds`, `mortar`, `incoming`, `helicopter`. |
 | `weapons` | object { class → array of [Weapon](#weapon) } | Loadout per class (US or VC); without it, the class ATK and range. → US or VC class (current: `assault`, `sniper`, `engineer`, `medic`, `grunt`, `sniper_vc`, `commander`, `mortar_vc`). |
 | `unitClasses` | object { class → [US squad class](#unit-class) } | US classes: the fields written change an existing class; a new name adds a class, starting from the Assault's stats and shown in the briefing (weapons in `weapons`, picture in `unitImages`). |
 | `enemyClasses` | object { class → [VC class](#enemy-class) } | VC classes: the fields written change an existing class; a new name adds a class, starting from the guerrilla's values and appearing in game only when put in a composition (`vcMix`). |
@@ -364,7 +364,7 @@ A mod is a `mods/<folder>/` folder with this `mod.json`, listed in [`mods/index.
 | `config.unitImages.<class>.stand` | text | Standing (also for the stances not given). → file path from the game folder (in a mod and its maps: from the mod folder). |
 | `config.unitImages.<class>.crouch` | text | Crouching. → file path from the game folder (in a mod and its maps: from the mod folder). |
 | `config.unitImages.<class>.prone` | text | Prone. → file path from the game folder (in a mod and its maps: from the mod folder). |
-| `config.sounds` | object { effect → text } | Sound effects; without them, synthesized sounds. `birds` (flock rising from the jungle) has no synthesized sound: by default it looks for `assets/birds.mp3` and stays silent if it is missing. `mortar` (VC mortar round launch) and `incoming` (the squad's "INCOMING!" shout before impact) look for `assets/mortar.mp3` and `assets/incoming.mp3` by default; if missing, a synthesized thump and whistle. Keys: `move`, `stance`, `hit`, `death`, `miss`, `ambush`, `demolition`, `disarm`, `melee`, `reload`, `heal`, `overwatch`, `spawn`, `turn_end`, `victory`, `defeat`, `click`, `jet`, `napalm`, `birds`, `mortar`, `incoming`. |
+| `config.sounds` | object { effect → text } | Sound effects; without them, synthesized sounds. `birds` (flock rising from the jungle) has no synthesized sound: by default it looks for `assets/birds.mp3` and stays silent if it is missing. `mortar` (VC mortar round launch) and `incoming` (the squad's "INCOMING!" shout before impact) look for `assets/mortar.mp3` and `assets/incoming.mp3` by default; if missing, a synthesized thump and whistle. Keys: `move`, `stance`, `hit`, `death`, `miss`, `ambush`, `demolition`, `disarm`, `melee`, `reload`, `heal`, `overwatch`, `spawn`, `turn_end`, `victory`, `defeat`, `click`, `jet`, `napalm`, `birds`, `mortar`, `incoming`, `helicopter`. |
 | `config.weapons` | object { class → array of [Weapon](#weapon) or object { weapon id → `null` or [Weapon](#weapon) } } | Weapons per class (US or VC): an array replaces the loadout, an object changes weapons by `id` (`null` removes it, a new `id` adds it). → US or VC class (current: `assault`, `sniper`, `engineer`, `medic`, `grunt`, `sniper_vc`, `commander`, `mortar_vc`). |
 | `config.unitClasses` | object { class → [US squad class](#unit-class) } | US classes: the fields written change an existing class; a new name adds a class, starting from the Assault's stats and shown in the briefing (weapons in `weapons`, picture in `unitImages`). |
 | `config.enemyClasses` | object { class → [VC class](#enemy-class) } | VC classes: the fields written change an existing class; a new name adds a class, starting from the guerrilla's values and appearing in game only when put in a composition (`vcMix`). |
@@ -526,6 +526,7 @@ A campaign (`missions/campaigns/<name>.json`, listed in [`missions/campaigns/ind
 | `tiers.<level>.pressure` | integer | VC pressure change after winning. |
 | `pressureVc` | integer ≥ 0 | Extra VC per pressure point; default 1. |
 | `maxPressure` | integer ≥ 0 | Maximum pressure; default 4. |
+| `extractionPressure` | integer | VC pressure change when the mission ends with the helicopter extraction (draw); default 1. |
 
 <a id="campaign-index"></a>
 
@@ -650,6 +651,20 @@ Current values (after `config.json`) of the groups a map can change with `tuning
 {
   "length": 5,
   "fireTurns": 2
+}
+```
+
+### `EXTRACTION`
+
+```json
+{
+  "enabled": true,
+  "apCost": 1,
+  "minDist": 6,
+  "maxDist": 10,
+  "vcClearance": 3,
+  "delay": 2,
+  "noise": 8
 }
 ```
 

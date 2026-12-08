@@ -230,7 +230,20 @@ Per ogni mappa puoi scegliere tra i tipi di missione disponibili:
 | **Recupero Pilota** | Esplorare la mappa per localizzare il pilota abbattuto e scortarlo al punto di estrazione |
 | **Conquista Obiettivo** | Occupare e mantenere una posizione per N turni consecutivi |
 
-La partita finisce con una **vittoria** quando l'obiettivo è completato, o con una **sconfitta** se tutta la squadra viene eliminata.
+La partita finisce con una **vittoria** quando l'obiettivo è completato, o con una **sconfitta** se tutta la squadra viene eliminata. Con l'**estrazione in elicottero** finisce in **pareggio**.
+
+#### Estrazione in elicottero (pareggio)
+
+Quando la situazione è disperata, il bottone **🚁** (tasto `E`) fa chiamare l'elicottero via radio al soldato selezionato. Costa **1 AP** e si può fare **una sola volta per missione**, dopo una conferma. Non c'è nelle lezioni dell'addestramento.
+
+- Il gioco sceglie a caso una **zona d'atterraggio (LZ)** su terreno aperto (radura, sentiero, strada, piazza): a **6–10 tile** dal centro della squadra, raggiungibile a piedi e lontana dai VC visibili. Se non ce n'è, allarga la ricerca. La LZ è segnata con una **H** verde, visibile anche nella nebbia.
+- L'elicottero **atterra dopo 2 turni**, all'inizio del turno del giocatore, e **aspetta finché non lo fai decollare**. Il rotore fa rumore: all'atterraggio i VC entro **8 tile** vengono allertati e si girano verso la LZ.
+- Con l'elicottero a terra, un soldato che entra nella LZ **sale a bordo** e lascia la mappa. Chi era già sulla LZ all'atterraggio sale subito.
+- **Decollo**: si seleziona l'elicottero, cliccandolo sulla mappa o dalla sua scheda in fondo alla squadra, e si preme **🚁 Decolla** (o `E`), che chiede conferma. Serve almeno un soldato a bordo. Se il soldato selezionato può raggiungere la LZ, il click sull'elicottero lo fa salire: per selezionare l'elicottero usa la scheda nella squadra. Decolla da solo quando non resta nessuno vivo a terra.
+- Al decollo la missione finisce in **pareggio** ("ESTRATTI"): non è vinta né persa, e chi è rimasto a terra è **disperso**. Se intanto la squadra completa l'obiettivo, la vittoria resta tale.
+- Sulla mappa l'etichetta della LZ indica i turni mancanti all'arrivo e poi i soldati a bordo. Lo stesso stato è nel pannello obiettivo.
+
+I numeri sono in `EXTRACTION` (`js/extraction.js`): distanze, ritardo, rumore e costo. Una mappa può cambiarli con `tuning` (es. `{ "EXTRACTION": { "delay": 3 } }`); `"enabled": false` toglie l'opzione.
 
 #### Recupero Pilota — posizione nascosta
 
@@ -353,6 +366,7 @@ La scheda **🎖 Campagna** del menu porta a una serie di operazioni giocate da 
 | Ferito (HP ≤ 60%) | fuori 1 operazione |
 | Ferito grave (HP < 30% o emorragia in corso) | fuori 2 operazioni |
 | Caduto | morto per sempre (muro dei caduti); in una missione **vinta** ha 1 probabilità su 3 di essere invece evacuato in elicottero, fuori 3 operazioni |
+| Disperso (rimasto a terra all'estrazione in elicottero) | perso per sempre, come un caduto (muro dei caduti) |
 
 Chi resta al comando recupera un'operazione di convalescenza ogni volta che il plotone ne gioca una.
 
@@ -382,6 +396,8 @@ Perk: **Mano ferma** (+1 ATK in overwatch, cecchino), **Pellaccia** (+2 HP), **S
 Le dotazioni si possono restituire finché l'operazione non parte.
 
 **Sconfitta e ritirata.** Una missione fallita si può ritentare, ma i caduti restano caduti. Abbandonare la missione con ⌂ è una **ritirata**: conta come missione fallita, i soldati tornano come erano all'ultimo salvataggio, senza XP né PR. La campagna è vinta dopo l'ultima operazione ed è persa quando, contando i feriti e i rimpiazzi che si possono pagare, non si arriva a 4 soldati.
+
+**Estrazione in elicottero.** Una missione chiusa con l'[estrazione](#estrazione-in-elicottero-pareggio) conta come fallita: niente PR della vittoria e l'operazione va ripetuta. Gli estratti tornano con le loro ferite e guadagnano XP come in una sconfitta, i dispersi sono persi (−1 PR ciascuno, come i caduti). In più la **pressione VC sale di 1** (regola `extractionPressure`).
 
 **Operazioni a scelta e pressione VC.** Nella **Campagna dinamica** (generata dal seed, su mappe procedurali) ogni operazione offre tre missioni: **facile** (−2 VC, 2 PR), **normale** (3 PR), **difficile** (+2 VC, 5 PR). Vincere una facile alza la **pressione VC** di 1 (fino a 4), una difficile la abbassa: ogni punto di pressione aggiunge un VC alle missioni successive. I VC crescono comunque operazione dopo operazione.
 
@@ -639,6 +655,7 @@ Anche i suoni di gioco (vittoria, morte, movimento, ecc.) possono essere sostitu
 - Se il file non è caricabile, il gioco torna automaticamente al sintetizzato
 - `birds` = stormo di uccelli che si alza dalla giungla: non ha un suono sintetizzato. Anche senza indicarlo cerca `assets/birds.mp3`; se il file non c'è (o il valore è `""`) resta muto
 - `mortar` = partenza del colpo del mortaista VC, `incoming` = grido "INCOMING!" della squadra prima dell'impatto. Anche senza indicarli cercano `assets/mortar.mp3` e `assets/incoming.mp3`; se il file non c'è si sentono un tonfo e un fischio sintetizzati. L'esplosione è il `sound` dell'arma mortaio
+- `helicopter` = elicottero d'estrazione che atterra e decolla. Anche senza indicarlo cerca `assets/helicopter.mp3`; se il file non c'è resta muto
 
 ### Effetti sonori specifici per missione
 
@@ -813,6 +830,7 @@ Le scorciatoie da tastiera sono attive solo durante la **fase giocatore** e quan
 | `C` | Postura |
 | `L` | Ricarica |
 | `H` | Primo soccorso (una volta per missione) |
+| `E` | Richiedi l'estrazione in elicottero (una volta per missione, con conferma); con l'elicottero selezionato: decolla |
 | `Invio` | Fine turno (nel dialogo di conferma: conferma) |
 | `Esc` | Annulla la modalità corrente (nel dialogo di conferma: annulla) |
 | `U` / `Ctrl+Z` | Annulla l'ultimo movimento |

@@ -291,6 +291,15 @@ body {
 .btn.btn-end:hover:not(:disabled) {
     background: rgba(26, 77, 122, 0.9);
 }
+/* Decollo dell'elicottero d'estrazione (extraction.js) */
+.btn.btn-takeoff {
+    background: rgba(30, 90, 50, 0.6);
+    border-color: #44ff88;
+    color: #9effc0;
+}
+.btn.btn-takeoff:hover:not(:disabled) {
+    background: rgba(30, 110, 60, 0.9);
+}
 .btn.btn-weapon {
     background: rgba(80, 55, 5, 0.55);
     border-color: #aa8833;
@@ -1500,6 +1509,11 @@ body {
 }
 #gameover-box h2.lose {
     color: var(--red);
+}
+/* Estrazione in elicottero: né vittoria né sconfitta */
+#gameover-box h2.draw,
+#campaign-box h2.draw {
+    color: #f0c030;
 }
 #gameover-box p {
     font-size: 13px;

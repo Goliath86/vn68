@@ -368,6 +368,9 @@
         },
         "incoming": {
           "type": "string"
+        },
+        "helicopter": {
+          "type": "string"
         }
       },
       "additionalProperties": false

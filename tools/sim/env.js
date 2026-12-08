@@ -99,11 +99,13 @@ const PATCH = `
   log = function (msg, type) {
     if (__sim.logs) __sim.logs.push(G.turn + " [" + (type || "") + "] " + msg);
   };
-  showGameOver = function (win) {
+  showGameOver = function (result) {
     if (G.phase === "gameover") return;
     G.phase = "gameover";
-    __sim.result = win ? "win" : "loss";
-    __sim.summary = missionSummary(win);
+    const draw = result === "draw";
+    extractionSettle(draw);
+    __sim.result = result === true ? "win" : draw ? "draw" : "loss";
+    __sim.summary = missionSummary(result === true, draw);
   };
 `;
 
