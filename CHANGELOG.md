@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.3.0 — 08/12/2026
+
+### Novità
+- **Estrazione in elicottero**: quando la situazione precipita, un soldato può chiamare l'elicottero via radio (bottone 🚁 o tasto `E`, 1 AP, una volta per missione, con conferma). La zona d'atterraggio viene scelta a caso su terreno aperto, a 6–10 tile dalla squadra, ed è segnata da una H verde visibile anche nella nebbia. L'elicottero atterra dopo 2 turni e il rumore del rotore richiama i VC nel raggio di 8 tile. Chi entra nella LZ sale a bordo e lascia la mappa. Per partire si seleziona l'elicottero (sulla mappa o dalla sua scheda nella squadra) e si preme **Decolla**. La missione finisce in **pareggio** ("ESTRATTI"): né vinta né persa, e chi è rimasto a terra è disperso. Se nel frattempo la squadra completa l'obiettivo, resta una vittoria.
+- **Campagna**: una missione chiusa con l'estrazione va ripetuta e non dà ricompensa; la pressione VC sale di 1. I dispersi finiscono nel muro dei caduti e costano 1 PR come i caduti.
+
+### Audio
+- Rotore dell'elicottero all'atterraggio e al decollo (`assets/helicopter.mp3`).
+
+### Modding
+- Costanti `EXTRACTION` modificabili per mappa con `tuning` (distanze della LZ, ritardo, rumore, costo; `"enabled": false` toglie l'opzione), regola di campagna `extractionPressure`, suono `helicopter`.
+
+### Altro
+- Statistiche di fine missione: dispersi ed estrazioni nello storico.
+- Corretto: in Conquista Obiettivo, una vittoria ottenuta alla fine del turno del giocatore faceva partire comunque il turno dei VC.
+
 ## 1.2.0 — 01/11/2026
 
 ### Novità

@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.3.0 — 2026-12-08
+
+### New
+- **Helicopter extraction**: when things go south, a soldier can radio for a helicopter (🚁 button or `E` key, 1 AP, once per mission, with confirmation). The landing zone is picked at random on open ground, 6–10 tiles from the squad, and marked with a green H that shows through the fog. The helicopter lands after 2 turns and the rotor noise draws in VC within 8 tiles. Soldiers who reach the LZ board and leave the map. To leave, select the helicopter (on the map or through its card in the squad list) and press **Lift off**. The mission ends in a **draw** ("EXTRACTED"): neither won nor lost, and anyone left on the ground is missing. If the squad completes the objective in the meantime, it is still a victory.
+- **Campaign**: a mission ended by extraction must be replayed and gives no reward; VC pressure rises by 1. The missing go on the wall of the fallen and cost 1 RP each, like the fallen.
+
+### Audio
+- Helicopter rotor on landing and lift-off (`assets/helicopter.mp3`).
+
+### Modding
+- `EXTRACTION` constants can be changed per map with `tuning` (LZ distances, delay, noise, cost; `"enabled": false` removes the option), campaign rule `extractionPressure`, `helicopter` sound.
+
+### Other
+- End-of-mission stats: missing soldiers, and extractions in the history.
+- Fixed: in Capture Objective, a victory reached at the end of the player turn still started the VC turn.
+
 ## 1.2.0 — 2026-11-01
 
 ### New
