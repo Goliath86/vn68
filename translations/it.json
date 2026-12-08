@@ -699,6 +699,7 @@
     "fast_heal": "Cura ({n} PR)",
     "requisitions": "REQUISIZIONI",
     "replacement": "+ Rimpiazzo ({n} PR)",
+    "supply_cost": "{name} ({n} PR)",
     "memorial": "✝ MURO DEI CADUTI ({n})",
     "fallen_line": "caduto in {op} · missioni {missions} · uccisioni {kills}",
     "missing_line": "disperso in {op} · missioni {missions} · uccisioni {kills}",

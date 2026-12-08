@@ -693,6 +693,7 @@
     "fast_heal": "Heal ({n} RP)",
     "requisitions": "REQUISITIONS",
     "replacement": "+ Replacement ({n} RP)",
+    "supply_cost": "{name} ({n} RP)",
     "memorial": "✝ WALL OF THE FALLEN ({n})",
     "fallen_line": "fell in {op} · missions {missions} · kills {kills}",
     "missing_line": "missing in {op} · missions {missions} · kills {kills}",

@@ -904,7 +904,7 @@ function renderCampaignHQ() {
   const supplies = Object.entries(rules.supplies)
     .map(([id, sp]) => {
       const on = st.supplies.includes(id) || st.inProgress?.supplies?.includes(id);
-      return `<button class="btn cmp-supply ${on ? "active" : ""}" data-supply="${id}" title="${_esc(tOr(`campaign.supplies.${id}.desc`, ""))}" ${locked || (!on && st.requisition < sp.cost) ? "disabled" : ""}>${on ? "✓ " : ""}${_esc(tOr(`campaign.supplies.${id}.name`, id))} (${sp.cost} PR)</button>`;
+      return `<button class="btn cmp-supply ${on ? "active" : ""}" data-supply="${id}" title="${_esc(tOr(`campaign.supplies.${id}.desc`, ""))}" ${locked || (!on && st.requisition < sp.cost) ? "disabled" : ""}>${on ? "✓ " : ""}${t("campaign.supply_cost", { name: _esc(tOr(`campaign.supplies.${id}.name`, id)), n: sp.cost })}</button>`;
     })
     .join("");
   const classOpts = Object.keys(UNIT_CLASSES)
