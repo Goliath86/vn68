@@ -352,8 +352,8 @@
       { "col": 6, "row": 5, "label": "Bunker Est" }
     ],
     "search_destroy": {
-      "eliminateAll": true,
-      "minKills": 4
+      "eliminateAll": false,
+      "minKills": 7
     },
     "rescue_pilot": {
       "pilotCol": 6,
