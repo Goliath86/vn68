@@ -179,7 +179,7 @@ function simBestDirect(u, from = u) {
 function simBestAoe(u) {
   let best = null;
   for (const w of u.weapons || []) {
-    if (!w.aoe || w.smoke || w.artillery || !weaponUsable(u, w)) continue;
+    if (!w.aoe || w.smoke || w.flare || w.artillery || !weaponUsable(u, w)) continue;
     const minR = weaponMinRange(w);
     const cands = new Map();
     for (const e of G.enemies) {

@@ -55,6 +55,7 @@ async function runEnemyTurn() {
   );
   G.activeFires = G.activeFires.filter((f) => f.turnsLeft > 0);
   tickSmokes();
+  tickFlares();
 
   // Fine turno nemico → inizia nuovo turno
   log(t("log.vc_turn_end", { turn: G.turn }), "turn");

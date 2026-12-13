@@ -103,6 +103,11 @@ const SCHEMA_WEAPON_FIELDS = {
   ] }),
   rounds: _sc.int({ min: 1, max: 5, d: ["Solo grafica. Traccianti per attacco; default 1 per i tiratori scelti, 3 per le altre armi", "Visual only. Tracers per attack; default 1 for marksmen, 3 for other weapons"] }),
   smoke: _sc.int({ min: 1, d: ["Solo armi AoE. Fumogeno: nessun danno, fumo nel raggio `aoe` per N turni", "AoE weapons only. Smoke grenade: no damage, smoke within `aoe` for N turns"] }),
+  flare: _sc.int({ min: 1, d: [
+    "Solo armi AoE US. Bengala illuminante: nessun danno; di notte i tile entro `aoe` dal punto scelto sono illuminati per N turni (scadono a fine turno VC): verso di loro soldati e VC vedono senza penalità notturna. Il rumore parte dal punto illuminato",
+    "US AoE weapons only. Illumination flare: no damage; at night the tiles within `aoe` of the chosen point are lit for N turns (expiring at the end of the VC turn): soldiers and VC looking at them see with no night penalty. Noise comes from the lit point",
+  ] }),
+  night: _sc.bool({ d: ["Arma presente solo nelle missioni notturne (es. il bengala)", "Weapon only carried on night missions (e.g. the flare)"] }),
   artillery: _sc.bool({ d: [
     "Solo armi AoE. Richiesta d'artiglieria: la salva cade all'inizio del turno successivo, colpisce anche i VC nascosti e distrugge i tile colpiti",
     "AoE weapons only. Artillery call: the salvo lands at the start of the next turn, also hits hidden VC and destroys the tiles it hits",

@@ -568,6 +568,7 @@ function oddsSummaryText(o) {
 // Bersagli dell'esplosione in attesa di conferma, con avviso di fuoco amico
 function aoeSummaryText() {
   const { col, row, weapon, line } = G.pendingAoe;
+  if (weapon.flare) return t("odds.flare_area", { turns: weapon.flare });
   const odds = aoeOdds(weapon, col, row, line);
   const vc = odds.filter((o) => !o.isUS).length;
   const us = odds.length - vc;

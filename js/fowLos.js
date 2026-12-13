@@ -69,7 +69,8 @@ function recomputeVisibility() {
 // Chiavi "col,row" dei tile che `u` vede davvero (cono, terreno, fumo)
 function computeUnitVisibleTiles(u) {
   const tiles = new Set();
-  const vision = unitVision(u);
+  // Con un bengala in aria i tile illuminati si vedono più lontano
+  const vision = unitVision(u, flaresActive());
   const rMin = Math.max(0, u.row - vision),
     rMax = Math.min(G.mapData.rows - 1, u.row + vision);
   const cMin = Math.max(0, u.col - vision),

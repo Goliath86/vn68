@@ -51,6 +51,7 @@ function showTooltip(e, col, row) {
     (s) => s.col === col && s.row === row,
   );
   if (smoke) txt += t("tooltip.smoke", { turns: smoke.turnsLeft });
+  if (isLit(col, row)) txt += t("tooltip.flare");
   // In modalità attacco (bersaglio singolo) o sui VC del click contestuale:
   // anteprima probabilità di colpire
   const qa = quickActions();

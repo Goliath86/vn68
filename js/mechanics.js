@@ -254,11 +254,12 @@ function currentWeather() {
   return { sky, night, temp };
 }
 
-// Raggio visivo di un'unità US (ridotto di notte e dalla postura, minimo 1)
-function unitVision(unit) {
+// Raggio visivo di un'unità US (ridotto di notte e dalla postura, minimo 1).
+// lit: verso un tile illuminato da un bengala, senza la penalità notturna
+function unitVision(unit, lit = false) {
   return Math.max(
     1,
-    UNIT_CLASSES[unit.cls].vision + perkSum(unit, "vision") - nightPenalty() - unitStance(unit).vision,
+    UNIT_CLASSES[unit.cls].vision + perkSum(unit, "vision") - (lit ? 0 : nightPenalty()) - unitStance(unit).vision,
   );
 }
 
@@ -268,23 +269,25 @@ const SIDE_VISION_PENALTY = 1;
 const REAR_VISION = 2;
 
 function unitVisionToward(unit, to, facing = unit.facing) {
-  const v = unitVision(unit);
+  const v = unitVision(unit, isLit(to.col, to.row));
   const side = Math.max(1, v - SIDE_VISION_PENALTY);
   const sector = facingSector(unit, to, facing);
   if (sector === "rear") return Math.min(side, REAR_VISION);
   return sector === "side" ? side : v;
 }
 
-// Distanza a cui un VC in pattuglia si accorge della squadra
-function vcAlertDistance() {
-  return Math.max(2, VC_ALERT_DISTANCE - vcNightPenalty());
+// Distanza a cui un VC in pattuglia si accorge della squadra; verso un
+// tile illuminato da un bengala (`to`) senza la penalità notturna
+function vcAlertDistance(to = null) {
+  const night = to && isLit(to.col, to.row) ? 0 : vcNightPenalty();
+  return Math.max(2, VC_ALERT_DISTANCE - night);
 }
 
 // Come sopra, ma secondo il lato da cui arriva l'unità US: piena davanti,
 // -1 ai lati, solo a distanza ravvicinata alle spalle
 // La postura bassa riduce ulteriormente la distanza (minimo 1)
 function vcAlertDistanceFrom(enemy, unit) {
-  const base = vcAlertDistance();
+  const base = vcAlertDistance(unit);
   const sector = facingSector(enemy, unit);
   let d = base;
   if (sector === "rear") d = Math.min(base, VC_REAR_ALERT_DISTANCE);
@@ -299,7 +302,7 @@ function vcAlertDistanceFrom(enemy, unit) {
 // VC è la sua distanza d'allerta (ridotta di notte); per sparare il bersaglio
 // deve essere in gittata e in vista (il VC si gira verso chi colpisce, quindi
 // per il fuoco non conta il cono).
-function vcSees(from, to, sight = vcAlertDistance()) {
+function vcSees(from, to, sight = vcAlertDistance(to)) {
   const d = dist(from, to);
   if (d <= 1) return true;
   if (d > sight) return false;
@@ -692,6 +695,52 @@ function tickSmokes() {
   if (!st.smokes?.length) return;
   st.smokes.forEach((s) => s.turnsLeft--);
   st.smokes = st.smokes.filter((s) => s.turnsLeft > 0);
+}
+
+// ── BENGALA ILLUMINANTE ────────────────────────────────────────────────
+// Armi con `flare: N` (solo di notte, vedi config.js:buildWeapons col campo
+// `night`): il razzo si accende sul tile scelto e illumina i tile entro
+// `aoe` (Manhattan) per N turni, scadendo a fine turno VC come il fumo.
+// Verso un tile illuminato soldati e VC vedono senza la penalità notturna
+// (unitVisionToward, vcAlertDistance), in entrambe le direzioni: chi è nella
+// luce è visto anche dai VC. Stato in G.missionState.flares (salvato),
+// disegno e luce in lighting.js.
+function isLit(col, row) {
+  if (!isNight()) return false;
+  return (G.missionState?.flares || []).some((f) => dist(f, { col, row }) <= f.radius);
+}
+
+function flaresActive() {
+  return isNight() && !!G.missionState?.flares?.length;
+}
+
+async function deployFlare(shooter, weapon, tc, tr) {
+  const st = G.missionState;
+  st.flares = st.flares || [];
+  sfxShoot(shooter.cls, weapon);
+  // Razzo che sale dal tiratore al punto in cui si accende
+  addFX("flareLaunch", { fromCol: shooter.col, fromRow: shooter.row, col: tc, row: tr }, FLARE_LAUNCH_MS);
+  await sleep(FLARE_LAUNCH_MS);
+  st.flares.push({ col: tc, row: tr, radius: weapon.aoe, turnsLeft: weapon.flare, seed: Math.floor(Math.random() * 1000) });
+  makeNoise({ col: tc, row: tr }, weaponNoise(shooter, weapon));
+  log(
+    t("log.flare_deployed", {
+      name: shooter.name,
+      weapon: weaponLabel(weapon),
+      turns: weapon.flare,
+    }),
+    "system",
+  );
+  _startTileAnimLoop();
+  updateUI();
+  render();
+}
+
+function tickFlares() {
+  const st = G.missionState;
+  if (!st.flares?.length) return;
+  st.flares.forEach((f) => f.turnsLeft--);
+  st.flares = st.flares.filter((f) => f.turnsLeft > 0);
 }
 
 // ── SUPPORTO D'ARTIGLIERIA ─────────────────────────────────────────────

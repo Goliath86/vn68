@@ -390,6 +390,8 @@ function aoeDefense(def) {
 function aoeOdds(weapon, tc, tr, line = null) {
   // Napalm: chi si trova sui tile della linea (mechanics.js)
   if (weapon.napalm) return napalmOdds(weapon, line || [{ col: tc, row: tr }]);
+  // Bengala: nessun danno
+  if (weapon.flare) return [];
   // Artiglieria: la salva si disperde, probabilità su tutti i colpi (mechanics.js)
   if (weapon.artillery) {
     const reach = artilleryScatter(weapon) + weapon.aoe;
@@ -541,6 +543,7 @@ async function resolveAoeCombat(
 ) {
   // Armi speciali: fumogeno (nessun danno) e richiesta d'artiglieria (colpo ritardato)
   if (weapon.smoke) return deploySmoke(attacker, weapon, tc, tr);
+  if (weapon.flare) return deployFlare(attacker, weapon, tc, tr);
   if (weapon.artillery) return scheduleArtillery(attacker, weapon, tc, tr);
 
   const diceVals = rollDice(2);

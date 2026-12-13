@@ -73,6 +73,8 @@ function _needsFastAnim() {
   return (
     _getTileAnims().length > 0 ||
     _unitsPulsing() ||
+    // Bengala in aria (lighting.js): ondeggia e tremola
+    flaresActive() ||
     // Rinculo, sobbalzo o girata in corso: a 30 fps sarebbero a scatti
     performance.now() < _unitFxBusyUntil ||
     // Tile evidenziato dall'istruttore del tutorial (lampeggia)
@@ -2219,6 +2221,11 @@ function _drawEffect(ctx, ts, fx, p) {
 
     case "incoming": {
       _drawIncoming(ctx, ts, fx.data, p);
+      break;
+    }
+
+    case "flareLaunch": {
+      _drawFlareLaunch(ctx, ts, fx.data, p); // lighting.js
       break;
     }
   }

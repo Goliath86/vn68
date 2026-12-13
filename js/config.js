@@ -234,9 +234,11 @@ function missionWeaponSounds(md) {
     .filter(Boolean);
 }
 
-// Crea l'array di armi per un'unità rispettando il limite maxCarriers per missione
+// Crea l'array di armi per un'unità rispettando il limite maxCarriers per
+// missione; le armi con `night: true` (bengala) solo nelle missioni notturne
 function buildWeapons(cls, carrierCounts) {
   return classWeapons(cls).reduce((acc, w) => {
+    if (w.night && !isNight()) return acc;
     if (w.maxCarriers != null) {
       const key = cls + ":" + w.id;
       if ((carrierCounts[key] || 0) >= w.maxCarriers) return acc;

@@ -1084,7 +1084,7 @@ function renderOverlay() {
       ctx.font = `${Math.round(ts * 0.45)}px serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("💥", bx + ts / 2, by + ts / 2);
+      ctx.fillText(w.flare ? "✨" : "💥", bx + ts / 2, by + ts / 2);
     }
     // Probabilità di colpire per ogni bersaglio nel raggio; i soldati della
     // squadra (fuoco amico) in rosso con bordo
@@ -1189,10 +1189,11 @@ function renderOverlay() {
       ctx.lineCap = "round";
       ctx.strokeStyle = "rgba(0,0,0,0.5)";
       ctx.lineWidth = Math.max(3, ts * 0.06);
-      strokeShapeOutline(ctx, x, y, ts, unitVision(u), seenShape);
+      // Bengala: i tile illuminati si vedono come di giorno, più lontano
+      strokeShapeOutline(ctx, x, y, ts, unitVision(u, flaresActive()), seenShape);
       ctx.strokeStyle = `rgba(${VISION_RGB},0.95)`;
       ctx.lineWidth = Math.max(1.5, ts * 0.028);
-      vision = strokeShapeOutline(ctx, x, y, ts, unitVision(u), seenShape);
+      vision = strokeShapeOutline(ctx, x, y, ts, unitVision(u, flaresActive()), seenShape);
       ctx.restore();
     }
 
@@ -1434,7 +1435,7 @@ function strokeNoiseOutline(ctx, x, y, ts, radius) {
 // eventualmente per un orientamento diverso da quello attuale
 function strokeVisionOutline(ctx, u, x, y, ts, facing = u.facing) {
   const at = (dc, dr) => ({ col: u.col + dc, row: u.row + dr });
-  return strokeShapeOutline(ctx, x, y, ts, unitVision(u), (dc, dr) =>
+  return strokeShapeOutline(ctx, x, y, ts, unitVision(u, flaresActive()), (dc, dr) =>
     Math.abs(dc) + Math.abs(dr) <= unitVisionToward(u, at(dc, dr), facing),
   );
 }

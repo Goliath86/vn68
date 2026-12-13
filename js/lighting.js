@@ -173,6 +173,22 @@ function nightLights(now) {
       glowRadius: F.glowRadius,
     });
   }
+  const B = FLARE_LIGHT;
+  for (const f of G.missionState?.flares || []) {
+    const { dx, dy } = flareDrift(f, now);
+    const k = 0.93 + 0.07 * Math.sin(now * 0.021 + f.seed);
+    lights.push({
+      col: f.col,
+      row: f.row,
+      dx,
+      dy,
+      radius: f.radius + B.extraRadius,
+      strength: B.strength * k,
+      glow: B.glow * k,
+      rgb: B.rgb,
+      glowRadius: f.radius + B.extraGlow,
+    });
+  }
   const U = NIGHT_LIGHT.unit;
   for (const u of G.units) {
     if (!u.alive || u.extracted) continue;
@@ -198,8 +214,8 @@ function renderNight(ctx, md, ts) {
   g.fillRect(0, 0, w, h);
   g.globalCompositeOperation = "destination-out";
   for (const L of nightLights(performance.now())) {
-    const x = (L.col + 0.5) * S,
-      y = (L.row + 0.5) * S,
+    const x = (L.col + 0.5 + (L.dx || 0)) * S,
+      y = (L.row + 0.5 + (L.dy || 0)) * S,
       R = L.radius * S;
     const gr = g.createRadialGradient(x, y, 0, x, y, R);
     gr.addColorStop(0, `rgba(0,0,0,${Math.min(1, L.strength)})`);
@@ -226,14 +242,105 @@ function _glow(ctx, x, y, R, rgb, a) {
   ctx.fillRect(x - R, y - R, R * 2, R * 2);
 }
 
-// Bagliore caldo dei fuochi, dopo la nebbia: si vede anche da lontano
+// Bagliore dei fuochi e dei bengala, dopo la nebbia: si vede anche da
+// lontano. Poi i bengala stessi, in aria sopra la mappa
 function renderNightGlow(ctx, ts) {
+  const now = performance.now();
   ctx.save();
   ctx.globalCompositeOperation = "lighter";
-  for (const L of nightLights(performance.now())) {
+  for (const L of nightLights(now)) {
     if (!L.glow) continue;
-    const { x, y } = tileToScreen(L.col, L.row);
+    const { x, y } = tileToScreen(L.col + (L.dx || 0), L.row + (L.dy || 0));
     _glow(ctx, x + ts * 0.5, y + ts * 0.5, L.glowRadius * ts, L.rgb, L.glow);
+  }
+  ctx.restore();
+  for (const f of G.missionState?.flares || []) _drawFlare(ctx, ts, f, now);
+}
+
+// ── Bengala ──
+const FLARE_LAUNCH_MS = 650; // salita del razzo (mechanics.js:deployFlare)
+const FLARE_LIGHT = {
+  extraRadius: 1.2, // tile oltre il raggio di gioco: la luce copre tutto il rombo illuminato
+  strength: 0.97,
+  glow: 0.26,
+  extraGlow: 1.5,
+  rgb: "225,235,255", // magnesio: bianco freddo
+  sway: 0.3, // tile di oscillazione sotto il paracadute
+};
+
+// Il bengala scende appeso al paracadute e ondeggia nel vento
+function flareDrift(f, now) {
+  const s = f.seed || 0;
+  return {
+    dx: FLARE_LIGHT.sway * Math.sin(now * 0.00055 + s),
+    dy: FLARE_LIGHT.sway * 0.5 * Math.sin(now * 0.0009 + s * 1.9),
+  };
+}
+
+function _drawFlare(ctx, ts, f, now) {
+  const { dx, dy } = flareDrift(f, now);
+  const { x, y } = tileToScreen(f.col + dx, f.row + dy);
+  const cx = x + ts * 0.5,
+    cy = y + ts * 0.5;
+  const k = 0.85 + 0.15 * Math.sin(now * 0.033 + f.seed * 3);
+  const tilt = 0.25 * Math.sin(now * 0.0011 + f.seed);
+  ctx.save();
+  // Scia di fumo chiaro che sale dal bengala
+  for (let i = 1; i <= 4; i++) {
+    const a = 0.1 * (1 - i / 5);
+    _glow(ctx, cx - dx * ts * 0.15 * i, cy - ts * 0.18 * i, ts * (0.08 + 0.04 * i), "170,175,185", a);
+  }
+  // Paracadute con i fili
+  ctx.translate(cx, cy);
+  ctx.rotate(tilt);
+  ctx.strokeStyle = "rgba(220,225,230,0.55)";
+  ctx.lineWidth = Math.max(0.6, ts * 0.01);
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(-ts * 0.12, -ts * 0.2);
+  ctx.moveTo(0, 0);
+  ctx.lineTo(ts * 0.12, -ts * 0.2);
+  ctx.stroke();
+  ctx.fillStyle = "rgba(235,238,240,0.7)";
+  ctx.beginPath();
+  ctx.ellipse(0, -ts * 0.21, ts * 0.13, ts * 0.06, 0, Math.PI, 0);
+  ctx.fill();
+  ctx.rotate(-tilt);
+  // Fiamma accecante
+  ctx.globalCompositeOperation = "lighter";
+  _glow(ctx, 0, 0, ts * 0.55 * k, "235,240,255", 0.55 * k);
+  _glow(ctx, 0, 0, ts * 0.14, "255,255,255", 0.95);
+  ctx.restore();
+}
+
+// Razzo che sale dal tiratore e si accende sul punto scelto
+function _drawFlareLaunch(ctx, ts, d, p) {
+  const a = tileToScreen(d.fromCol, d.fromRow);
+  const b = tileToScreen(d.col, d.row);
+  const sx = a.x + ts * 0.5,
+    sy = a.y + ts * 0.5,
+    ex = b.x + ts * 0.5,
+    ey = b.y + ts * 0.5;
+  const e = 1 - (1 - Math.min(1, p / 0.85)) ** 2; // rallenta in cima
+  // Arco: il razzo sale (verso l'alto dello schermo) e poi si apre sul bersaglio
+  const lift = ts * 0.9 * Math.sin(Math.PI * e);
+  const px = sx + (ex - sx) * e,
+    py = sy + (ey - sy) * e - lift;
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  // Scia
+  const steps = 10;
+  for (let i = 1; i <= steps; i++) {
+    const te = Math.max(0, e - i * 0.035);
+    const tx = sx + (ex - sx) * te,
+      ty = sy + (ey - sy) * te - ts * 0.9 * Math.sin(Math.PI * te);
+    _glow(ctx, tx, ty, ts * 0.07, "255,215,160", 0.35 * (1 - i / steps) * (p < 0.85 ? 1 : 1 - (p - 0.85) / 0.15));
+  }
+  if (p < 0.85) _glow(ctx, px, py, ts * 0.12, "255,235,200", 0.9);
+  else {
+    // Accensione: lampo bianco che si allarga
+    const q = (p - 0.85) / 0.15;
+    _glow(ctx, ex, ey, ts * (0.3 + 1.2 * q), "235,240,255", 0.8 * (1 - q * 0.5));
   }
   ctx.restore();
 }

@@ -229,6 +229,8 @@ Fields written by the game, accepted without warnings: `lessonId`.
 | `melee` | boolean | US only. Melee weapon: a slash instead of tracers, excluded from overwatch and suppression; a hit kills and the unit advances into the target's tile. |
 | `rounds` | integer 1–5 | Visual only. Tracers per attack; default 1 for marksmen, 3 for other weapons. |
 | `smoke` | integer ≥ 1 | AoE weapons only. Smoke grenade: no damage, smoke within `aoe` for N turns. |
+| `flare` | integer ≥ 1 | US AoE weapons only. Illumination flare: no damage; at night the tiles within `aoe` of the chosen point are lit for N turns (expiring at the end of the VC turn): soldiers and VC looking at them see with no night penalty. Noise comes from the lit point. |
+| `night` | boolean | Weapon only carried on night missions (e.g. the flare). |
 | `artillery` | boolean | AoE weapons only. Artillery call: the salvo lands at the start of the next turn, also hits hidden VC and destroys the tiles it hits. |
 | `thrown` | boolean | US AoE weapons only. Hand thrown: arc animation with bounces before the explosion. |
 | `scatter` | integer ≥ 0 | US AoE weapons and VC mortar only. Radius of the square where the weapon may land instead of the chosen tile (1 = 3×3); never off the map or on tiles with `losBlock: "full"`. With `artillery` and `mortar` it is each round's square (default 2 = 5×5, likelier near the centre). |

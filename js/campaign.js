@@ -48,7 +48,7 @@ const CAMPAIGN_RULES = {
   // di riserva delle armi che hanno il campo `field` (tutte se manca), tranne
   // quelle con un campo di `exclude`
   supplies: {
-    ammo: { cost: 1, ammo: 1, mags: 1, exclude: ["artillery", "napalm"] },
+    ammo: { cost: 1, ammo: 1, mags: 1, exclude: ["artillery", "napalm", "flare"] },
     artillery: { cost: 2, field: "artillery", ammo: 1 },
     napalm: { cost: 3, field: "napalm", ammo: 1 },
   },

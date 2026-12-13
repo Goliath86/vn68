@@ -229,6 +229,8 @@ Campi scritti dal gioco, accettati senza avvisi: `lessonId`.
 | `melee` | booleano | Solo US. Arma bianca: fendente al posto dei traccianti, esclusa da overwatch e soppressione; un colpo a segno uccide e l'unità avanza nel tile del bersaglio. |
 | `rounds` | intero 1–5 | Solo grafica. Traccianti per attacco; default 1 per i tiratori scelti, 3 per le altre armi. |
 | `smoke` | intero ≥ 1 | Solo armi AoE. Fumogeno: nessun danno, fumo nel raggio `aoe` per N turni. |
+| `flare` | intero ≥ 1 | Solo armi AoE US. Bengala illuminante: nessun danno; di notte i tile entro `aoe` dal punto scelto sono illuminati per N turni (scadono a fine turno VC): verso di loro soldati e VC vedono senza penalità notturna. Il rumore parte dal punto illuminato. |
+| `night` | booleano | Arma presente solo nelle missioni notturne (es. il bengala). |
 | `artillery` | booleano | Solo armi AoE. Richiesta d'artiglieria: la salva cade all'inizio del turno successivo, colpisce anche i VC nascosti e distrugge i tile colpiti. |
 | `thrown` | booleano | Solo armi AoE US. Lancio a mano: animazione ad arco con rimbalzi prima dell'esplosione. |
 | `scatter` | intero ≥ 0 | Solo armi AoE US e mortaio VC. Raggio del quadrato in cui l'arma può cadere al posto del tile scelto (1 = 3×3); mai fuori mappa né su tile con `losBlock: "full"`. Con `artillery` e `mortar` è il quadrato di ogni colpo (default 2 = 5×5, più probabile al centro). |

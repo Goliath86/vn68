@@ -62,6 +62,18 @@
         "sound": "assets/smoke.mp3"
       },
       {
+        "id": "flare",
+        "label": "Bengala",
+        "labelEn": "Flare",
+        "atk": 0,
+        "range": 6,
+        "minRange": 1,
+        "ammo": 1,
+        "aoe": 3,
+        "flare": 1,
+        "night": true,
+        "noise": 3
+      },      {
         "id": "knife",
         "label": "Coltello",
         "labelEn": "Knife",
@@ -86,6 +98,18 @@
         "sound": "assets/sniper_us.mp3"
       },
       {
+        "id": "flare",
+        "label": "Bengala",
+        "labelEn": "Flare",
+        "atk": 0,
+        "range": 6,
+        "minRange": 1,
+        "ammo": 1,
+        "aoe": 3,
+        "flare": 1,
+        "night": true,
+        "noise": 3
+      },      {
         "id": "knife",
         "label": "Coltello",
         "labelEn": "Knife",
@@ -137,6 +161,18 @@
         "noise": 8
       },
       {
+        "id": "flare",
+        "label": "Bengala",
+        "labelEn": "Flare",
+        "atk": 0,
+        "range": 6,
+        "minRange": 1,
+        "ammo": 1,
+        "aoe": 3,
+        "flare": 1,
+        "night": true,
+        "noise": 3
+      },      {
         "id": "knife",
         "label": "Coltello",
         "labelEn": "Knife",
@@ -160,6 +196,18 @@
         "sound": "assets/pistol.mp3"
       },
       {
+        "id": "flare",
+        "label": "Bengala",
+        "labelEn": "Flare",
+        "atk": 0,
+        "range": 6,
+        "minRange": 1,
+        "ammo": 1,
+        "aoe": 3,
+        "flare": 1,
+        "night": true,
+        "noise": 3
+      },      {
         "id": "knife",
         "label": "Coltello",
         "labelEn": "Knife",

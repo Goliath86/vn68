@@ -521,6 +521,7 @@
     "trap_revealed": "{name} individua una trappola ({trap}) in ({col},{row})",
     "trap_disarmed": "{name} disinnesca la trappola ({trap})",
     "smoke_deployed": "{name} lancia {weapon}: cortina fumogena per {turns} turni",
+    "flare_deployed": "{name} spara {weapon}: la zona è illuminata per {turns} turno/i, si vede come di giorno (anche i VC)",
     "artillery_called": "{name} chiama l'artiglieria su ({col},{row}) — impatto al prossimo turno",
     "napalm_called": "{name} richiede un attacco al napalm da ({c1},{r1}) a ({c2},{r2}) — al prossimo turno",
     "napalm_incoming": "ATTACCO AEREO: napalm in arrivo!",
@@ -570,6 +571,7 @@
     "tunnel_sealed": " · Tunnel sigillato",
     "trap": " | ⚠ Trappola: {trap}",
     "smoke": " | Fumo ({turns}T)",
+    "flare": " | Illuminato dal bengala",
     "seen_by": "\n👁 Visto da: {names}",
     "seen_by_none": "\n👁 Nessun soldato lo vede direttamente"
   },
@@ -592,6 +594,7 @@
     "guard_side": "guardia dal fianco",
     "guard_rear": "guardia alle spalle",
     "aoe_targets": "VC nel raggio: {n}",
+    "flare_area": "Zona illuminata per {turns}T, niente penalità notturna",
     "aoe_friendly": "⚠ soldati nel raggio: {n}"
   },
 
