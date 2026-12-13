@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.4.0 — 13/12/2026
+
+### Novità
+- **Bengala illuminante**: nelle missioni notturne ogni soldato ha un bengala (1 uso, gittata 1–6, 1 AP). Si spara su un tile come una granata: il razzo sale, si accende e scende appeso al paracadute, illuminando i tile entro 3 caselle fino alla fine del turno VC. Verso un tile illuminato si vede come di giorno, senza penalità notturna, sia per i soldati sia per i VC: conviene illuminare i VC restando fuori dalla luce.
+- **Notte con le luci**: il buio è più profondo, ma fuochi, incendi e bengala illuminano il terreno intorno e il loro bagliore si vede anche nella nebbia di guerra. Spari, esplosioni, napalm e mortaio accendono la zona per un attimo; i tiratori VC nascosti non fanno luce.
+- **Nebbia di guerra sfumata**: bordi morbidi tra i tile visti e quelli non visti al posto dei quadrati.
+- **Scossone della telecamera** con esplosioni, artiglieria, napalm e demolizioni, più forte vicino al centro dello schermo (disattivabile dalle Opzioni).
+- **Fumo che resta**: dopo esplosioni, incendi spenti e tile distrutti un filo di fumo sale per qualche turno e si piega col vento.
+- **Meteo**: sotto la pioggia battente lampi e tuoni; cerchi della pioggia su fiume, guado e palude.
+- **Lucciole** di notte sulla palude e sulle rive.
+
+### Bilanciamento
+- **Mappe procedurali medie e grandi**: meno VC iniziali (+1 per taglia invece di +3), rinforzi sempre da 2 e più radi.
+- **Ricognizione**: una zona è rilevata anche vedendola entro 3 caselle (campo mappa `reconSightRange`), non solo arrivandoci accanto; i VC non allertati pattugliano la loro zona invece di battere tutta la mappa.
+- **Rung Sat, Cerca e distruggi**: si vince uccidendo 7 VC invece di tutti, rinforzi compresi.
+
+### Audio
+- Tuono dopo i lampi: file opzionale `assets/thunder.mp3`, altrimenti sintetizzato.
+
+### Modding
+- Campi arma `flare` (bengala: turni di luce, raggio in `aoe`) e `night` (arma solo nelle missioni notturne); suono `thunder`; campo mappa `reconSightRange`.
+
+### Altro
+- Campagna: costo delle dotazioni tradotto in inglese (RP).
+
 ## 1.3.0 — 08/12/2026
 
 ### Novità

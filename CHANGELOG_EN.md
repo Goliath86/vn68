@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.4.0 — 2026-12-13
+
+### New
+- **Illumination flare**: on night missions every soldier carries a flare (1 use, range 1–6, 1 AP). It is fired at a tile like a grenade: the rocket climbs, ignites and drifts down under its parachute, lighting the tiles within 3 until the end of the VC turn. Looking at a lit tile works as in daylight, with no night penalty, for soldiers and VC alike: light up the VC while staying out of the light.
+- **Night with lights**: the dark is deeper, but fires, burning tiles and flares light up the ground around them, and their glow shows through the fog of war. Gunshots, explosions, napalm and mortar rounds light the area for a moment; hidden VC shooters make no light.
+- **Soft fog of war**: smooth edges between seen and unseen tiles instead of squares.
+- **Camera shake** on explosions, artillery, napalm and demolitions, stronger near the centre of the screen (can be turned off in Options).
+- **Lingering smoke**: after explosions, fires going out and destroyed tiles, a wisp of smoke rises for a few turns and bends with the wind.
+- **Weather**: lightning and thunder in heavy rain; raindrop rings on rivers, fords and swamps.
+- **Fireflies** over swamps and riverbanks at night.
+
+### Balance
+- **Medium and large procedural maps**: fewer starting VC (+1 per size instead of +3), reinforcements always 2 and less frequent.
+- **Recon**: a zone is also scouted by seeing it within 3 tiles (map field `reconSightRange`), not only by reaching it; unalerted VC patrol their own area instead of sweeping the whole map.
+- **Rung Sat, Search & Destroy**: won by killing 7 VC instead of all of them, reinforcements included.
+
+### Audio
+- Thunder after lightning: optional file `assets/thunder.mp3`, synthesized otherwise.
+
+### Modding
+- Weapon fields `flare` (flare: turns of light, radius in `aoe`) and `night` (weapon only on night missions); `thunder` sound; map field `reconSightRange`.
+
+### Other
+- Campaign: supply cost translated into English (RP).
+
 ## 1.3.0 — 2026-12-08
 
 ### New
