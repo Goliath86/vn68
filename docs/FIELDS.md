@@ -73,6 +73,7 @@ I JSON Schema in `schemas/` danno suggerimenti, descrizioni e controlli mentre s
 | `nightVisionPenalty` | intero ≥ 0 | Riduzione notturna del raggio visivo dei soldati; default 1. |
 | `vcNightPenalty` | intero ≥ 0 | Riduzione notturna della distanza d'allerta e della vista dei VC (base 5, minimo 2); default 2. |
 | `bleedStopChance` | numero 0–1 | Probabilità che un'emorragia si fermi da sola a inizio turno; default 1/3, 0 = solo il medico la ferma. |
+| `reconSightRange` | intero ≥ 0 | Ricognizione: una zona è rilevata se un soldato la vede entro queste caselle (oltre che arrivandole accanto); default 3, 0 = solo accanto. |
 | `rain` | booleano o oggetto | Solo grafica. `true` = piove tutta la missione; un oggetto = acquazzoni casuali, che cominciano a inizio turno giocatore se non piove già. |
 | `rain.chance` | numero 0–1 | Probabilità per turno che cominci un acquazzone; default 0.2. |
 | `rain.minTurns` | intero ≥ 1 | Durata minima in turni; default 2. |

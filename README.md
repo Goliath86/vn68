@@ -225,7 +225,7 @@ Per ogni mappa puoi scegliere tra i tipi di missione disponibili:
 
 | Missione | Obiettivo |
 |---|---|
-| **Ricognizione** | Raggiungere con almeno un soldato tutte le zone indicate |
+| **Ricognizione** | Rilevare tutte le zone indicate: un soldato deve arrivarci accanto oppure vederle da non più di 3 caselle |
 | **Search & Destroy** | Eliminare il numero richiesto di VC (o tutti) |
 | **Recupero Pilota** | Esplorare la mappa per localizzare il pilota abbattuto e scortarlo al punto di estrazione |
 | **Conquista Obiettivo** | Occupare e mantenere una posizione per N turni consecutivi |

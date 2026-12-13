@@ -325,7 +325,7 @@
     "recon": {
       "label": "Ricognizione",
       "icon": "🔭",
-      "desc": "Esplora tutte le zone indicate mantenendo la squadra operativa"
+      "desc": "Rileva tutte le zone indicate (arrivandoci accanto o vedendole entro 3 caselle) mantenendo la squadra operativa"
     },
     "search_destroy": {
       "label": "Search & Destroy",

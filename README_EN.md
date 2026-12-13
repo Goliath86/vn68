@@ -226,7 +226,7 @@ For each map you can choose from the available mission types:
 
 | Mission | Objective |
 |---|---|
-| **Recon** | Reach all marked zones with at least one soldier |
+| **Recon** | Scout all marked zones: a soldier must reach them or see them from at most 3 tiles away |
 | **Search & Destroy** | Eliminate the required number of VC (or all of them) |
 | **Pilot Rescue** | Explore the map to locate the downed pilot and escort him to the extraction point |
 | **Capture Objective** | Occupy and hold a position for N consecutive turns |

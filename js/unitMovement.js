@@ -92,18 +92,7 @@ async function _moveUnit(unit, toCol, toRow, apCost) {
     }
   }
 
-  if (G.missionType === "recon") {
-    for (const pt of G.missionState.points || []) {
-      if (!pt.scouted && dist(unit, pt) <= 1) {
-        pt.scouted = true;
-        const zoneLabel =
-          missionObjLabel("recon", G.missionState.points.indexOf(pt)) ??
-          pt.label;
-        log(t("log.zone_scouted", { label: zoneLabel }), "success");
-      }
-    }
-    checkVictory();
-  }
+  scoutReconPoints();
 
   // Zona d'atterraggio con l'elicottero a terra: sale a bordo e lascia la
   // mappa (extraction.js); niente agguati né annullamento

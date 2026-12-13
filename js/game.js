@@ -321,6 +321,31 @@ function dropPilot(unit) {
   log(t("log.pilot_dropped", { name: unit.name }), "combat");
 }
 
+// Ricognizione: una zona è rilevata se un soldato vivo le arriva accanto
+// oppure la vede (fowLos.js:isTileVisibleFromUnit) entro RECON_SIGHT_RANGE
+// caselle; il campo mappa `reconSightRange` lo cambia, 0 = solo accanto.
+// Chiamata dopo un movimento, una rotazione e a fine turno; poi checkVictory.
+// (sim 2026-12-13: vittorie in ricognizione +8…+21 punti)
+const RECON_SIGHT_RANGE = 3;
+function scoutReconPoints() {
+  if (G.missionType !== "recon" || G.phase !== "player") return;
+  const st = G.missionState;
+  const range = G.mapData?.reconSightRange ?? RECON_SIGHT_RANGE;
+  const live = G.units.filter((u) => u.alive);
+  for (const [i, pt] of (st.points || []).entries()) {
+    if (pt.scouted) continue;
+    const seen = live.some(
+      (u) =>
+        dist(u, pt) <= 1 ||
+        (dist(u, pt) <= range && isTileVisibleFromUnit(u, pt.col, pt.row)),
+    );
+    if (!seen) continue;
+    pt.scouted = true;
+    log(t("log.zone_scouted", { label: missionObjLabel("recon", i) ?? pt.label }), "success");
+  }
+  checkVictory();
+}
+
 /**
  * Function to check the victory conditions for every type of mission
  */
@@ -411,6 +436,10 @@ function endPlayerTurn() {
   G.aimTarget = null;
   G.reachable = [];
   G.attackable = [];
+
+  // Ricognizione: zone viste dopo cambi di postura, fumo diradato, ecc.
+  scoutReconPoints();
+  if (G.phase === "gameover") return;
 
   // Capture objective: conta chi è sopra
   if (G.missionType === "capture_objective") {

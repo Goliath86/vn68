@@ -319,7 +319,7 @@
     "recon": {
       "label": "Reconnaissance",
       "icon": "🔭",
-      "desc": "Explore all indicated areas while keeping the squad operational"
+      "desc": "Scout all indicated areas (reach them or see them within 3 tiles) while keeping the squad operational"
     },
     "search_destroy": {
       "label": "Search & Destroy",

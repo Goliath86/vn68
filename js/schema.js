@@ -329,6 +329,7 @@ const SCHEMA_MISSION = _sc.obj({
   nightVisionPenalty: _sc.int({ min: 0, d: ["Riduzione notturna del raggio visivo dei soldati; default 1", "Night reduction of the soldiers' vision; default 1"] }),
   vcNightPenalty: _sc.int({ min: 0, d: ["Riduzione notturna della distanza d'allerta e della vista dei VC (base 5, minimo 2); default 2", "Night reduction of VC alert distance and sight (base 5, minimum 2); default 2"] }),
   bleedStopChance: SCHEMA_RATE(["Probabilità che un'emorragia si fermi da sola a inizio turno; default 1/3, 0 = solo il medico la ferma", "Chance a bleed stops by itself at turn start; default 1/3, 0 = only the Medic stops it"]),
+  reconSightRange: _sc.int({ min: 0, d: ["Ricognizione: una zona è rilevata se un soldato la vede entro queste caselle (oltre che arrivandole accanto); default 3, 0 = solo accanto", "Recon: a zone is scouted when a soldier sees it within this many tiles (as well as by reaching it); default 3, 0 = only by reaching it"] }),
   rain: _sc.one(_sc.bool(), _sc.obj({
     chance: SCHEMA_RATE(["Probabilità per turno che cominci un acquazzone; default 0.2", "Chance per turn that a shower starts; default 0.2"]),
     minTurns: _sc.int({ min: 1, d: ["Durata minima in turni; default 2", "Minimum length in turns; default 2"] }),

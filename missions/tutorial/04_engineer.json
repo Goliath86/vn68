@@ -33,6 +33,7 @@
       { "col": 10, "row": 5, "label": "Depot" }
     ]
   },
+  "reconSightRange": 0,
 
   "tutorial": {
     "missionType": "recon",

@@ -73,6 +73,7 @@ The JSON Schemas in `schemas/` give suggestions, descriptions and checks while t
 | `nightVisionPenalty` | integer ≥ 0 | Night reduction of the soldiers' vision; default 1. |
 | `vcNightPenalty` | integer ≥ 0 | Night reduction of VC alert distance and sight (base 5, minimum 2); default 2. |
 | `bleedStopChance` | number 0–1 | Chance a bleed stops by itself at turn start; default 1/3, 0 = only the Medic stops it. |
+| `reconSightRange` | integer ≥ 0 | Recon: a zone is scouted when a soldier sees it within this many tiles (as well as by reaching it); default 3, 0 = only by reaching it. |
 | `rain` | boolean or object | Visual only. `true` = it rains all mission long; an object = random showers, starting at the beginning of a player turn when it isn't raining. |
 | `rain.chance` | number 0–1 | Chance per turn that a shower starts; default 0.2. |
 | `rain.minTurns` | integer ≥ 1 | Minimum length in turns; default 2. |

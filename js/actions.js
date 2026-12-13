@@ -256,4 +256,5 @@ function rotateUnit(u, col, row) {
   u.rotated = true;
   tutorialEvent("rotate", { cls: u.cls, facing: f });
   log(t("log.unit_rotate", { name: u.name, dir: t(`directions.${f}`) }));
+  scoutReconPoints();
 }

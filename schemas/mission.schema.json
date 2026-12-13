@@ -358,6 +358,12 @@
       "minimum": 0,
       "maximum": 1
     },
+    "reconSightRange": {
+      "description": "Ricognizione: una zona è rilevata se un soldato la vede entro queste caselle (oltre che arrivandole accanto); default 3, 0 = solo accanto\n\nRecon: a zone is scouted when a soldier sees it within this many tiles (as well as by reaching it); default 3, 0 = only by reaching it",
+      "markdownDescription": "Ricognizione: una zona è rilevata se un soldato la vede entro queste caselle (oltre che arrivandole accanto); default 3, 0 = solo accanto\n\n*Recon: a zone is scouted when a soldier sees it within this many tiles (as well as by reaching it); default 3, 0 = only by reaching it*",
+      "type": "integer",
+      "minimum": 0
+    },
     "rain": {
       "description": "Solo grafica. `true` = piove tutta la missione; un oggetto = acquazzoni casuali, che cominciano a inizio turno giocatore se non piove già\n\nVisual only. `true` = it rains all mission long; an object = random showers, starting at the beginning of a player turn when it isn't raining",
       "markdownDescription": "Solo grafica. `true` = piove tutta la missione; un oggetto = acquazzoni casuali, che cominciano a inizio turno giocatore se non piove già\n\n*Visual only. `true` = it rains all mission long; an object = random showers, starting at the beginning of a player turn when it isn't raining*",

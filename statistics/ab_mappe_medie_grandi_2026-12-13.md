@@ -69,6 +69,42 @@ Pattuglie locali in ricognizione per tutte le mappe, 2 punti su 3 sulla mappa gr
 
 Rung Sat 48%, Hue City 13%. Con 2 punti la grande diventa più facile della piccola.
 
+Il commit dei 2 punti su 3 (3dab970) è stato annullato (57026f6).
+
+## Ricognizione sulla mappa piccola (60 partite, codice con pattuglie locali)
+
+| Variante | Giungla | Città |
+|---|---|---|
+| base | 25% | 28% |
+| `see3`: punto esplorato se un soldato lo vede entro 3 caselle | 35% | 40% |
+| `raggio2`: basta arrivare entro 2 caselle | 33% | 33% |
+| `vc-2`: 2 VC iniziali in meno | 37% | 38% |
+| `rein+2`: rinforzi 2 turni più radi | 42% | 33% |
+| `noamb`: nessuna imboscata | 27% | 28% |
+| `2of3` | 47% | 70% |
+| `see3` + `vc-2` | 47% | 55% |
+| `see3` + `rein+2` | 53% | 45% |
+
+`see3` su tutte le dimensioni (60 partite):
+
+| | Piccola | Media | Grande |
+|---|---|---|---|
+| Giungla base → see3 | 25 → 35% | 32 → 40% | 32 → 53% |
+| Città base → see3 | 28 → 40% | 30 → 28% | 48 → 57% |
+
+La grande resta la più facile in ricognizione anche senza 2 punti su 3 (VC più radi per casella dopo c6d3a3c).
+
+### Applicato: ricognizione a vista entro 3 caselle
+
+`game.js:scoutReconPoints` (dopo movimento, rotazione e a fine turno), campo mappa `reconSightRange` (0 nella lezione 4 del tutorial). Verifica sul codice, ricognizione:
+
+| | Piccola | Media | Grande |
+|---|---|---|---|
+| Giungla (60) | 37% | 40% | 53% |
+| Città (60) | 40% | 28% | 57% |
+
+Rung Sat 58% (era 48%), Hue City 35% (era 13%), 40 partite.
+
 ## Conclusioni
 
 - Media: il numero di VC non è la causa (nessuna variante si stacca dal rumore).
