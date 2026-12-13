@@ -38,7 +38,24 @@ function generateProceduralMap(name, seed = newMapSeed(), size = "small") {
   const md = gen(seed, PROC_SIZES[size] ? size : "small");
   const mortar = _mortarSite(md, seed);
   if (mortar) md.vcMortars = [mortar];
+  if (md.size === "large") _dropFarthestRecon(md);
   return md;
+}
+
+// Mappa grande: la ricognizione chiede solo 2 punti, si toglie il più lontano
+// dalla partenza (sim 2026-12-13: con tre punti la squadra si logora prima di
+// arrivare all'ultimo). Il luogo resta sulla mappa, non è più un obiettivo.
+function _dropFarthestRecon(md) {
+  const pts = md.objectives?.recon;
+  const start = md.playerStart?.[0];
+  if (!pts || pts.length < 3 || !start) return;
+  let far = 0;
+  pts.forEach((p, i) => {
+    if (dist(p, start) > dist(pts[far], start)) far = i;
+  });
+  pts.splice(far, 1);
+  for (const lang of Object.values(md.translations || {}))
+    lang.objectives?.recon?.splice(far, 1);
 }
 
 // Mortaista VC (ai.js, sezione MORTAISTA): presente con probabilità `chance`,

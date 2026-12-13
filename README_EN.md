@@ -460,7 +460,7 @@ The **🎲 Uncharted Zone** (jungle) and **🎲 Uncharted City** (urban) theater
 | Medium | 22×16 | 7–9 / 8–10 |
 | Large | 28×20 | 8–10 / 9–11 |
 
-On bigger maps, traps, obstacles and bunkers also grow in proportion. Reinforcements stay at 2 VC but come less often (every 5/7/9 turns in the jungle, 4/6/8 in the city), because missions last longer. Ambushes grow instead, which trigger later and bring more VC. The jungle gets a third ford and the city a third bridge. Search & Destroy needs more kills (+2 per size step). The chosen size is remembered for the next games.
+On bigger maps, traps, obstacles and bunkers also grow in proportion. Reinforcements stay at 2 VC but come less often (every 5/7/9 turns in the jungle, 4/6/8 in the city), because missions last longer. Ambushes grow instead, which trigger later and bring more VC. The jungle gets a third ford and the city a third bridge. Search & Destroy needs more kills (+2 per size step); in Recon on the large map there are 2 zones to reach instead of 3 (the one farthest from the start is dropped). The chosen size is remembered for the next games.
 
 On one map in two, at any size, there is also a **VC mortarman** in position, on top of the starting VC: in the VC area, in cover (jungle in the Uncharted Zone, rubble or pagodas in the Uncharted City), at least 8 tiles from the start (more on large maps) and never on an objective. The briefing doesn't mention it: you find out when the first round comes in.
 
