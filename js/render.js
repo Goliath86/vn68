@@ -306,37 +306,16 @@ function renderMap(animFrame = false) {
   // Nebbiolina sulla palude (animations.js:renderMist), coperta da notte e FOW
   renderMist(ctx, ts);
 
-  // Notte: velo scuro su tutta la mappa (prima del FOW)
-  if (isNight()) {
-    ctx.fillStyle = "rgba(8,12,40,0.38)";
-    ctx.fillRect(G.camX, G.camY, md.cols * ts, md.rows * ts);
-  }
+  // Notte: buio bucato dalle luci di fuochi e soldati (lighting.js), prima del FOW
+  if (isNight()) renderNight(ctx, md, ts);
 
-  // Fog of War — overlay scuro sui tile fuori visibilità
-  if (G.fowEnabled) {
-    ctx.fillStyle = "rgba(0,0,0,0.72)";
-    for (let r = 0; r < md.rows; r++) {
-      for (let c = 0; c < md.cols; c++) {
-        if (!isTileVisible(c, r)) {
-          const { x, y } = tileToScreen(c, r);
-          ctx.fillRect(x, y, ts, ts);
-        }
-      }
-    }
-    // Soldato selezionato: velo leggero sui tile visti dai compagni ma non
-    // da lui, così si distingue il suo campo visivo da quello della squadra
-    const sel = G.selectedUnit;
-    if (sel?.alive && G.phase === "player") {
-      const own = unitVisibleTiles(sel);
-      ctx.fillStyle = `rgba(0,0,0,${SQUAD_ONLY_VEIL})`;
-      for (const k of G.visibleTiles) {
-        if (own.has(k)) continue;
-        const [c, r] = k.split(",").map(Number);
-        const { x, y } = tileToScreen(c, r);
-        ctx.fillRect(x, y, ts, ts);
-      }
-    }
-  }
+  // Fog of War sfumato (lighting.js): scuro sui tile fuori visibilità e velo
+  // leggero sui tile visti dai compagni ma non dal soldato selezionato, così
+  // si distingue il suo campo visivo da quello della squadra
+  if (G.fowEnabled) renderFogOfWar(ctx, md, ts);
+
+  // Bagliore dei fuochi di notte, sopra il FOW: si vede da lontano
+  if (isNight()) renderNightGlow(ctx, ts);
 
   // Animazioni tile (smoke, fire, fog) — dopo il FOW: il fumo è visibile
   // anche nell'oscurità (il fumo del relitto si vede da lontano)
@@ -1287,7 +1266,8 @@ function renderOverlay() {
   if (overlayOn("artillery"))
     for (const s of G.missionState?.napalm || []) drawNapalmLine(ctx, ts, s.line, false, true);
 
-  // Effetti grafici
+  // Effetti grafici; di notte prima la luce di spari ed esplosioni (lighting.js)
+  renderFxLights(ctx, ts);
   renderEffects(ctx, ts);
 }
 
