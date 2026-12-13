@@ -448,6 +448,9 @@ function renderMap(animFrame = false) {
   // Tutorial: tile indicato dall'istruttore (tutorial.js)
   drawTutorialMarker(ctx, ts);
 
+  // Bengala appesi al paracadute, sopra le pedine (lighting.js)
+  if (isNight()) renderFlares(ctx, ts);
+
   // Pioggia sopra a tutto (animations.js:renderRain)
   renderRain(ctx, ts);
 }

@@ -255,6 +255,11 @@ function renderNightGlow(ctx, ts) {
   }
   ctx.restore();
   renderFireflies(ctx, ts, now);
+}
+
+// Bengala in aria: sopra le pedine (render.js:renderMap, dopo le unità)
+function renderFlares(ctx, ts) {
+  const now = performance.now();
   for (const f of G.missionState?.flares || []) _drawFlare(ctx, ts, f, now);
 }
 
