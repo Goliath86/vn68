@@ -15,6 +15,12 @@ function addFX(type, data, duration, delay = 0) {
     addBlastShake(data.col, data.row, data.aoe ?? 0, delay);
     addCrater(data.col, data.row, !!data.big, delay);
   }
+  // Scossone della telecamera (camera.js)
+  if (type === "explosion")
+    cameraShake(data.big ? CAMERA_SHAKE.big : CAMERA_SHAKE.explosion, data.col, data.row, delay);
+  else if (type === "napalm") cameraShake(CAMERA_SHAKE.napalm, data.col, data.row, delay);
+  else if (type === "demolition" && (data.success || data.ignite))
+    cameraShake(CAMERA_SHAKE.demolition, data.col, data.row, delay);
   // Il caduto lascia a terra arma, copricapo, zaino e una macchia scura
   if (type === "death") addKiaRemains(data, delay, duration);
   // Cura (medico, primo soccorso): bende e involucri restano a terra

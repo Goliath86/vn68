@@ -654,6 +654,8 @@
     "wind_desc": "Grass and canopy moved by gusts (heavier on slow PCs)",
     "unit_anim": "Soldier animations",
     "unit_anim_desc": "Breathing, looking around, checking and reloading the weapon, walking",
+    "camera_shake": "Camera shake",
+    "camera_shake_desc": "The view shakes with explosions, artillery and napalm",
     "move_speed": "Movement speed",
     "move_speed_desc": "How long soldiers and VC take to move across the map",
     "speed_normal": "NORMAL",

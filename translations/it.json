@@ -660,6 +660,8 @@
     "wind_desc": "Erba e chiome mosse dalle raffiche (più pesante su PC lenti)",
     "unit_anim": "Animazioni dei soldati",
     "unit_anim_desc": "Respiro, sguardi intorno, controllo e ricarica dell'arma, camminata",
+    "camera_shake": "Scossone della telecamera",
+    "camera_shake_desc": "La visuale trema con esplosioni, artiglieria e napalm",
     "move_speed": "Velocità dei movimenti",
     "move_speed_desc": "Quanto impiegano soldati e VC a spostarsi sulla mappa",
     "speed_normal": "NORMALE",

@@ -302,6 +302,17 @@ function buildOptionItems(list) {
     },
   });
   menuItem(list, {
+    icon: "💥",
+    title: t("menu.camera_shake"),
+    sub: t("menu.camera_shake_desc"),
+    tag: t(G.cameraShakeEnabled ? "menu.on" : "menu.off"),
+    onClick: () => {
+      sfx("click");
+      toggleCameraShake();
+      rerender();
+    },
+  });
+  menuItem(list, {
     icon: "🥾",
     title: t("menu.move_speed"),
     sub: t("menu.move_speed_desc"),
