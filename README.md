@@ -195,7 +195,7 @@ I VC si muovono e attaccano automaticamente durante la fase nemica. Il loro spos
 |---|---|
 | **Search & Destroy** | Si spostano casualmente nelle vicinanze |
 | **Recupero Pilota** | Convergono verso il pilota abbattuto; se già trovato, si dirigono al punto di estrazione per intercettare la squadra |
-| **Ricognizione** | Esplorano l'intera mappa verso posizioni casuali |
+| **Ricognizione** | Pattugliano la loro zona, spostandosi casualmente nelle vicinanze |
 | **Conquista Obiettivo** | Presidiano l'obiettivo più vicino |
 
 **Propagazione dell'allerta:** quando un VC avvista la squadra, avvisa automaticamente tutti i compagni entro raggio 3. I VC allertati per propagazione si svegliano ma **non agiscono nel turno in cui vengono allertati** — il giocatore ha un turno per riposizionarsi o cercare copertura prima che la risposta nemica diventi piena. Solo il VC che ha avvistato direttamente la squadra attacca immediatamente.
@@ -456,10 +456,10 @@ I teatri **🎲 Zona Ignota** (giungla) e **🎲 Città Ignota** (urbano) non us
 | Dimensione | Tile | VC iniziali (giungla / città) |
 |---|---|---|
 | Piccola | 16×12 | 6–8 / 7–9 |
-| Media | 22×16 | 9–11 / 10–12 |
-| Grande | 28×20 | 12–14 / 13–15 |
+| Media | 22×16 | 7–9 / 8–10 |
+| Grande | 28×20 | 8–10 / 9–11 |
 
-Sulle mappe più grandi crescono in proporzione anche trappole, ostacoli e bunker. Aumentano inoltre i rinforzi (3 VC invece di 2) e le imboscate, che scattano più tardi e portano più VC. In giungla c'è un terzo guado, in città un terzo ponte. Per la missione Cerca e distruggi servono più eliminazioni (+2 a dimensione). La dimensione scelta viene ricordata per le partite successive.
+Sulle mappe più grandi crescono in proporzione anche trappole, ostacoli e bunker. I rinforzi restano di 2 VC ma arrivano più di rado (ogni 5/7/9 turni in giungla, 4/6/8 in città), perché le missioni durano di più. Aumentano invece le imboscate, che scattano più tardi e portano più VC. In giungla c'è un terzo guado, in città un terzo ponte. Per la missione Cerca e distruggi servono più eliminazioni (+2 a dimensione). La dimensione scelta viene ricordata per le partite successive.
 
 Su una mappa su due, a qualsiasi dimensione, c'è anche un **mortaista VC** in postazione, in più dei VC iniziali: nella zona dei VC, al riparo (giungla in Zona Ignota, macerie o pagode in Città Ignota), ad almeno 8 tile dalla partenza (di più sulle mappe grandi) e mai su un obiettivo. Il briefing non lo dice: lo si scopre quando arriva il primo colpo.
 

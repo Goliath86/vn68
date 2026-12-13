@@ -666,7 +666,7 @@ function _buildJungleMap(seed, attempt, size) {
       zone(sx(10), W - 1, 0, H / 2 - 1),
       zone(sx(10), W - 1, H / 2, H - 1),
     ],
-    vcCount: ri(6, 8) + 3 * step,
+    vcCount: ri(6, 8) + step,
     trapCount: Math.round(4 * area),
     objectives: {
       recon: [
@@ -690,8 +690,11 @@ function _buildJungleMap(seed, attempt, size) {
     rain: { chance: 0.2, minTurns: 2, maxTurns: 4 },
     mist: layout === "swamp",
     ambushChance: 0.15,
-    reinforcementTurn: 5,
-    reinforcementCount: step ? 3 : 2,
+    // Su mappe più grandi i rinforzi restano 2 ma arrivano più di rado: le
+    // missioni durano di più e il conto totale dei VC cresceva troppo
+    // (sim 2026-12-13: grande 18% → 35% vittorie)
+    reinforcementTurn: 5 + 2 * step,
+    reinforcementCount: 2,
     vcAmbushTurn: ri(4, 5) + step,
     vcAmbushCount: ri(2, 3) + step,
     vcAmbushZones: [
@@ -1122,7 +1125,7 @@ function _buildUrbanMap(seed, attempt, size) {
       zone(0, W - 1, 0, wallRow),
       zone(0, W - 1, wallRow + 1, H - 4),
     ],
-    vcCount: ri(7, 9) + 3 * step,
+    vcCount: ri(7, 9) + step,
     trapCount: Math.round(3 * area),
     objectives: {
       recon: [
@@ -1147,8 +1150,9 @@ function _buildUrbanMap(seed, attempt, size) {
     // Meteo (solo visivo): acquazzoni casuali
     rain: { chance: 0.2, minTurns: 2, maxTurns: 4 },
     ambushChance: 0.2,
-    reinforcementTurn: 4,
-    reinforcementCount: step ? 3 : 2,
+    // Come in giungla: rinforzi più radi sulle mappe grandi
+    reinforcementTurn: 4 + 2 * step,
+    reinforcementCount: 2,
     vcAmbushTurn: ri(3, 4) + step,
     vcAmbushCount: 2 + step,
     // Fianco est: con il fiume sul fianco (riverside) le ultime colonne sono

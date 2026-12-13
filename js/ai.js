@@ -377,8 +377,10 @@ async function enemyActivation(enemy) {
     const pType = G.missionType;
     const md = G.mapData;
 
-    if (pType === "search_destroy") {
-      // Vagabondaggio casuale entro ±4 tile
+    if (pType === "search_destroy" || pType === "recon") {
+      // Vagabondaggio casuale entro ±4 tile. In ricognizione i VC restano
+      // nella loro zona: battere tutta la mappa non lasciava strade furtive
+      // (sim 2026-12-13: vittorie +10…+23 punti sulle mappe medie/grandi)
       const dc = clamp(enemy.col + rnd(-4, 4), 0, md.cols - 1);
       const dr = clamp(enemy.row + rnd(-4, 4), 0, md.rows - 1);
       if (isTilePassable(dc, dr)) patrolDest = { col: dc, row: dr };
@@ -388,12 +390,6 @@ async function enemyActivation(enemy) {
       patrolDest = st.pilotFound
         ? { col: st.extractCol, row: st.extractRow }
         : { col: st.pilotCol, row: st.pilotRow };
-    } else if (pType === "recon") {
-      // Esplorano l'intera mappa verso posizioni casuali
-      patrolDest = {
-        col: rnd(0, md.cols - 1),
-        row: rnd(0, md.rows - 1),
-      };
     } else if (pType === "capture_objective") {
       // Convergono sull'obiettivo più vicino
       const objs = G.missionState.objectives || [];

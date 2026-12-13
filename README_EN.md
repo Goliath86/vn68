@@ -196,7 +196,7 @@ VC move and attack automatically during the enemy phase. Their movement is anima
 |---|---|
 | **Search & Destroy** | Wander randomly in the vicinity |
 | **Pilot Rescue** | Converge on the downed pilot; if already found, move toward the extraction point to intercept |
-| **Recon** | Explore the entire map toward random positions |
+| **Recon** | Patrol their area, wandering randomly in the vicinity |
 | **Capture Objective** | Guard the nearest objective |
 
 **Alert propagation:** when a VC spots the squad, they automatically alert all comrades within radius 3. Alerted VC wake up but **do not act on the turn they are alerted** — the player has one turn to reposition or take cover before the enemy response is in full swing. Only the VC who directly spotted the squad attacks immediately.
@@ -457,10 +457,10 @@ The **🎲 Uncharted Zone** (jungle) and **🎲 Uncharted City** (urban) theater
 | Size | Tiles | Starting VC (jungle / city) |
 |---|---|---|
 | Small | 16×12 | 6–8 / 7–9 |
-| Medium | 22×16 | 9–11 / 10–12 |
-| Large | 28×20 | 12–14 / 13–15 |
+| Medium | 22×16 | 7–9 / 8–10 |
+| Large | 28×20 | 8–10 / 9–11 |
 
-On bigger maps, traps, obstacles and bunkers also grow in proportion. Reinforcements grow too (3 VC instead of 2), and so do ambushes, which trigger later and bring more VC. The jungle gets a third ford and the city a third bridge. Search & Destroy needs more kills (+2 per size step). The chosen size is remembered for the next games.
+On bigger maps, traps, obstacles and bunkers also grow in proportion. Reinforcements stay at 2 VC but come less often (every 5/7/9 turns in the jungle, 4/6/8 in the city), because missions last longer. Ambushes grow instead, which trigger later and bring more VC. The jungle gets a third ford and the city a third bridge. Search & Destroy needs more kills (+2 per size step). The chosen size is remembered for the next games.
 
 On one map in two, at any size, there is also a **VC mortarman** in position, on top of the starting VC: in the VC area, in cover (jungle in the Uncharted Zone, rubble or pagodas in the Uncharted City), at least 8 tiles from the start (more on large maps) and never on an objective. The briefing doesn't mention it: you find out when the first round comes in.
 
