@@ -657,6 +657,7 @@ Game sounds (victory, death, movement, etc.) can also be replaced with custom au
 - If a file fails to load, the game falls back to the synthesized sound automatically
 - `birds` = flock of birds rising from the jungle: it has no synthesized sound. Even when not listed it looks for `assets/birds.mp3`; if the file is missing (or the value is `""`) it stays silent
 - `mortar` = launch of the VC mortarman's round, `incoming` = the squad's "INCOMING!" shout before impact. Even when not listed they look for `assets/mortar.mp3` and `assets/incoming.mp3`; if the file is missing you hear a synthesized thump and whistle. The explosion is the mortar weapon's `sound`
+- `thunder` = thunder after the lightning that now and then lights up the map in heavy rain. Even when not listed it looks for `assets/thunder.mp3`; if the file is missing you hear a synthesized rumble
 - `helicopter` = the extraction helicopter landing and lifting off. Even when not listed it looks for `assets/helicopter.mp3`; if the file is missing it stays silent
 
 ### Mission-Specific Sound Effects

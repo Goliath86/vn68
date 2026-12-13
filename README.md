@@ -656,6 +656,7 @@ Anche i suoni di gioco (vittoria, morte, movimento, ecc.) possono essere sostitu
 - Se il file non è caricabile, il gioco torna automaticamente al sintetizzato
 - `birds` = stormo di uccelli che si alza dalla giungla: non ha un suono sintetizzato. Anche senza indicarlo cerca `assets/birds.mp3`; se il file non c'è (o il valore è `""`) resta muto
 - `mortar` = partenza del colpo del mortaista VC, `incoming` = grido "INCOMING!" della squadra prima dell'impatto. Anche senza indicarli cercano `assets/mortar.mp3` e `assets/incoming.mp3`; se il file non c'è si sentono un tonfo e un fischio sintetizzati. L'esplosione è il `sound` dell'arma mortaio
+- `thunder` = tuono dopo i lampi che ogni tanto illuminano la mappa sotto la pioggia battente. Anche senza indicarlo cerca `assets/thunder.mp3`; se il file non c'è si sente un brontolio sintetizzato
 - `helicopter` = elicottero d'estrazione che atterra e decolla. Anche senza indicarlo cerca `assets/helicopter.mp3`; se il file non c'è resta muto
 
 ### Effetti sonori specifici per missione

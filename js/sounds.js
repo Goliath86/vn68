@@ -173,7 +173,20 @@ function sfx(type) {
     case "incoming":
       _sfxIncoming(ac, out, t0);
       break;
+    case "thunder":
+      _sfxThunder(ac, out, t0);
+      break;
   }
+}
+
+// Tuono (senza assets/thunder.mp3): schiocco secco e brontolio lungo, a
+// ondate, di rumore filtrato basso
+function _sfxThunder(ac, out, t) {
+  _noise(ac, "bandpass", 900, out, t, 0.25, 0.12, 0.6);
+  _noise(ac, "lowpass", 140, out, t + 0.05, 2.6, 0.55);
+  _noise(ac, "lowpass", 90, out, t + 0.35, 3.2, 0.45);
+  _noise(ac, "lowpass", 220, out, t + 0.9, 1.8, 0.2);
+  _osc(ac, "sine", 55, out, t, 1.6, 0.25, 32);
 }
 
 // Partenza del colpo di mortaio: tonfo sordo del tubo e soffio

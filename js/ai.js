@@ -47,12 +47,14 @@ async function runEnemyTurn() {
     await sleep(120);
   }
 
-  // Countdown incendi attivi
+  // Countdown incendi attivi; dove un incendio si spegne resta un filo di fumo
+  tickSmoulders();
   G.activeFires.forEach((f) => f.turnsLeft--);
   const extinguished = G.activeFires.filter((f) => f.turnsLeft <= 0);
-  extinguished.forEach((f) =>
-    log(t("log.fire_out", { col: f.col, row: f.row }), "system"),
-  );
+  extinguished.forEach((f) => {
+    log(t("log.fire_out", { col: f.col, row: f.row }), "system");
+    addSmoulder(f.col, f.row, SMOULDER.fireTurns);
+  });
   G.activeFires = G.activeFires.filter((f) => f.turnsLeft > 0);
   tickSmokes();
   tickFlares();

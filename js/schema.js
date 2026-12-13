@@ -54,7 +54,7 @@ const SCHEMA_SCHEMA = _sc.str({ d: ["Percorso del JSON Schema per l'editor (es. 
 // Effetti sonori sostituibili (sounds.js:sfx); gli spari si configurano per arma
 const SFX_KEYS = [
   "move", "stance", "hit", "death", "miss", "ambush", "demolition", "disarm", "melee", "reload", "heal",
-  "overwatch", "spawn", "turn_end", "victory", "defeat", "click", "jet", "napalm", "birds", "mortar", "incoming", "helicopter",
+  "overwatch", "spawn", "turn_end", "victory", "defeat", "click", "jet", "napalm", "birds", "mortar", "incoming", "helicopter", "thunder",
 ];
 const TUTORIAL_EVENTS = [
   "select", "move", "rotate", "stance", "attack", "kill", "aoe", "reload", "firstaid", "special",

@@ -14,6 +14,10 @@ function addFX(type, data, duration, delay = 0) {
   if (type === "explosion") {
     addBlastShake(data.col, data.row, data.aoe ?? 0, delay);
     addCrater(data.col, data.row, !!data.big, delay);
+    // Filo di fumo che resta sul punto dell'esplosione
+    const smoulder = () => addSmoulder(data.col, data.row, SMOULDER.blastTurns);
+    if (delay > 0) setTimeout(smoulder, delay);
+    else smoulder();
   }
   // Scossone della telecamera (camera.js)
   if (type === "explosion")
@@ -65,7 +69,12 @@ function _getTileAnims() {
     type: "smokeCloud",
     turnsLeft: s.turnsLeft,
   }));
-  return [...global, ...mission, ...fires, ...smokes];
+  // Fumo che resta dopo incendi ed esplosioni (addSmoulder); non sui tile
+  // che bruciano ancora, dove c'è già il fumo dell'incendio
+  const smoulders = (G.missionState?.smoulders || [])
+    .filter((s) => !(G.activeFires || []).some((f) => f.col === s.col && f.row === s.row))
+    .map((s) => ({ col: s.col, row: s.row, type: "smoulder", turnsLeft: s.turnsLeft }));
+  return [...global, ...mission, ...fires, ...smokes, ...smoulders];
 }
 
 // Indicatori pulsanti sulle pedine (scosso, emorragia): richiedono il ciclo
@@ -93,6 +102,8 @@ function _needsAnimLoop() {
     _needsFastAnim() ||
     windActive() ||
     weatherActive() ||
+    // Lucciole di notte (lighting.js), a 30 fps
+    firefliesActive() ||
     waterTiles().length > 0 ||
     cratersFading() ||
     remainsFading() ||
@@ -1746,7 +1757,119 @@ function renderRain(ctx, ts) {
     ctx.ellipse(sx, sy, 1 + f * 5, 0.5 + f * 2, 0, 0, Math.PI * 2);
     ctx.stroke();
   }
+  ctx.globalAlpha = 1;
+  _drawRainRipples(ctx, ts, t, lv);
+  _drawLightning(ctx, md, ts, now, lv);
   ctx.restore();
+}
+
+// ── PIOGGIA SULL'ACQUA ─────────────────────────────────────────────────
+// Cerchi che si allargano sui tile d'acqua (fiume, guado, palude) mentre
+// piove: ogni tile ha qualche goccia che cade in un punto a caso del tile,
+// rinnovato a ogni ciclo. Anche sulle mappe con immagine (si guarda l'id).
+const RAIN_RIPPLES = {
+  looks: { river: 3, ford: 2, swamp: 2 }, // gocce per tile
+  period: 1.1, // s: vita di un cerchio
+  maxR: 0.16, // tile
+  alpha: 0.45,
+};
+let _rippleCache = null; // { mapData, tiles: [{ c, r, n }] }
+
+function _rippleTiles() {
+  const md = G.mapData;
+  if (_rippleCache && _rippleCache.mapData === md) return _rippleCache.tiles;
+  const tiles = [];
+  for (let r = 0; r < md.rows; r++)
+    for (let c = 0; c < md.cols; c++) {
+      const n = RAIN_RIPPLES.looks[tileLook(md.tileTypes[md.grid[r][c]])];
+      if (n) tiles.push({ c, r, n });
+    }
+  _rippleCache = { mapData: md, tiles };
+  return tiles;
+}
+
+function _drawRainRipples(ctx, ts, t, lv) {
+  const tiles = _rippleTiles();
+  if (!tiles.length) return;
+  const R = RAIN_RIPPLES;
+  const c0 = Math.floor(-G.camX / ts) - 1;
+  const c1 = Math.floor((G.canvas.width - G.camX) / ts) + 1;
+  const r0 = Math.floor(-G.camY / ts) - 1;
+  const r1 = Math.floor((G.canvas.height - G.camY) / ts) + 1;
+  ctx.strokeStyle = "rgb(215,228,240)";
+  ctx.lineWidth = Math.max(0.8, ts * 0.012);
+  for (const w of tiles) {
+    if (w.c < c0 || w.c > c1 || w.r < r0 || w.r > r1) continue;
+    const { x, y } = tileToScreen(w.c, w.r);
+    const seed = w.c * 41 + w.r * 73;
+    for (let i = 0; i < w.n; i++) {
+      const p = t / R.period + _hash01(seed + i * 5.3);
+      const k = Math.floor(p);
+      const f = p - k;
+      const px = x + ts * (0.12 + 0.76 * _hash01(seed + i * 3.1 + k * 7.7));
+      const py = y + ts * (0.12 + 0.76 * _hash01(seed + i * 2.3 + k * 5.9));
+      const a = R.alpha * (1 - f) * lv;
+      if (a < 0.02) continue;
+      ctx.globalAlpha = a;
+      ctx.beginPath();
+      ctx.arc(px, py, ts * R.maxR * f + 1, 0, Math.PI * 2);
+      ctx.stroke();
+      // Secondo anello, più piccolo e in ritardo
+      if (f > 0.3) {
+        ctx.globalAlpha = a * 0.6;
+        ctx.beginPath();
+        ctx.arc(px, py, ts * R.maxR * (f - 0.3), 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+// ── LAMPI E TUONI ──────────────────────────────────────────────────────
+// Con la pioggia piena, ogni tanto un lampo (2–3 bagliori ravvicinati su
+// tutta la mappa) e dopo un po' il tuono (suono "thunder": assets/thunder.mp3
+// se c'è, altrimenti sintetizzato). Solo grafica e suono; niente lampi con
+// "riduci movimento".
+const LIGHTNING = {
+  gap: [14000, 38000], // ms tra un lampo e l'altro
+  firstGap: [5000, 15000], // primo lampo dopo l'inizio della pioggia
+  decayMs: 75, // calo di ogni bagliore
+  alpha: 0.3, // bagliore più forte
+  thunderDelay: [600, 2600], // ms: più è lontano, più tarda
+  minRain: 0.8, // livello di pioggia (dissolvenza) da cui partono
+};
+const _lightning = { next: 0, t0: -1e9, pulses: [] };
+
+function _lightningAllowed() {
+  return !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+}
+
+function _drawLightning(ctx, md, ts, now, lv) {
+  const L = LIGHTNING;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  if (lv < L.minRain || !isRaining() || !_lightningAllowed()) {
+    _lightning.next = 0;
+  } else if (!_lightning.next) {
+    _lightning.next = now + rnd(...L.firstGap);
+  } else if (now >= _lightning.next) {
+    _lightning.t0 = now;
+    const n = Math.random() < 0.5 ? 2 : 3;
+    _lightning.pulses = [[0, 1]];
+    for (let i = 1; i < n; i++) _lightning.pulses.push([_lightning.pulses[i - 1][0] + rnd(80, 180), rnd(0.4, 0.9)]);
+    _lightning.next = now + rnd(...L.gap);
+    setTimeout(() => {
+      if (G.mapData && G.phase !== "gameover" && isRaining()) sfx("thunder");
+    }, rnd(...L.thunderDelay));
+  }
+  let a = 0;
+  for (const [start, peak] of _lightning.pulses) {
+    const dt = now - _lightning.t0 - start;
+    if (dt >= 0) a += L.alpha * peak * Math.exp(-dt / L.decayMs);
+  }
+  if (a < 0.01) return;
+  ctx.fillStyle = `rgba(225,232,255,${Math.min(0.5, a).toFixed(3)})`;
+  ctx.fillRect(G.camX, G.camY, md.cols * ts, md.rows * ts);
 }
 
 function renderTileAnimations(ctx, ts) {
@@ -1768,8 +1891,72 @@ function renderTileAnimations(ctx, ts) {
     else if (anim.type === "fire") _drawTileFire(ctx, x, y, ts, now, anim);
     else if (anim.type === "fog") _drawTileFog(ctx, x, y, ts, now, seed0(anim));
     else if (anim.type === "smokeCloud") clouds.push(anim);
+    else if (anim.type === "smoulder") _drawSmoulder(ctx, x, y, ts, now, anim);
   }
   _drawSmokeClouds(ctx, ts, now, clouds);
+}
+
+// ── FUMO CHE RESTA ─────────────────────────────────────────────────────
+// Dopo un incendio spento, un'esplosione o un tile distrutto, un filo di
+// fumo scuro sale per qualche turno e si piega col vento. Stato in
+// G.missionState.smoulders [{ col, row, turnsLeft }] (salvato), scade a
+// fine turno VC (tickSmoulders); disegno senza stato, dal tempo.
+// Turni: quelli del giocatore in cui il fumo si vede ancora (chi nasce nel
+// turno VC riceve un turno in più, vedi addSmoulder)
+const SMOULDER = {
+  fireTurns: 1, // dopo un incendio spento (a fine turno VC: si vede 2 turni)
+  blastTurns: 1, // dopo un'esplosione
+  rubbleTurns: 2, // tile distrutto dall'artiglieria (cade a inizio turno giocatore)
+  puffs: 12,
+  period: 5.5, // s: vita di uno sbuffo
+  rise: 1.4, // tile di salita
+  lean: 0.7, // tile di piega col vento in cima
+  r: [0.12, 0.42], // raggio dello sbuffo (tile) alla base e in cima
+  alpha: 0.6,
+  lastTurn: 0.75, // intensità nell'ultimo turno
+  rgb: "138,133,126", // grigio cenere: si stacca anche dalla giungla scura
+  rgbDark: "70,66,62", // sbuffi alterni più scuri alla base
+};
+
+function addSmoulder(col, row, turns) {
+  const st = G.missionState;
+  if (!st || !(turns > 0)) return;
+  // Nato durante il turno VC (mortaio, RPG): scadrebbe alla fine di questo
+  // stesso turno, così resta anche nel turno del giocatore
+  if (G.phase === "enemy") turns++;
+  st.smoulders ||= [];
+  const cur = st.smoulders.find((s) => s.col === col && s.row === row);
+  if (cur) cur.turnsLeft = Math.max(cur.turnsLeft, turns);
+  else st.smoulders.push({ col, row, turnsLeft: turns });
+  _startTileAnimLoop();
+}
+
+function tickSmoulders() {
+  const st = G.missionState;
+  if (!st?.smoulders?.length) return;
+  st.smoulders.forEach((s) => s.turnsLeft--);
+  st.smoulders = st.smoulders.filter((s) => s.turnsLeft > 0);
+}
+
+function _drawSmoulder(ctx, x, y, ts, now, anim) {
+  const S = SMOULDER;
+  const grow = _animGrow(anim, now, 1500);
+  // L'ultimo turno il fumo è più tenue
+  const fade = grow * (anim.turnsLeft > 1 ? 1 : S.lastTurn);
+  const seed = anim.col * 17 + anim.row * 29;
+  const t = now / 1000;
+  const bx = x + ts * (0.4 + 0.2 * _hash01(seed)),
+    by = y + ts * (0.55 + 0.15 * _hash01(seed + 1));
+  for (let i = 0; i < S.puffs; i++) {
+    const ph = (t / S.period + i / S.puffs + _hash01(seed + i) * 0.08) % 1;
+    const sway = Math.sin(t * 0.7 + i * 1.3 + seed) * 0.08 * ph;
+    const lean = S.lean * ph * ph;
+    const px = bx + ts * (WIND.dirX * lean + sway);
+    const py = by - ts * S.rise * ph + ts * WIND.dirY * lean * 0.5;
+    const r = ts * (S.r[0] + (S.r[1] - S.r[0]) * ph);
+    const a = S.alpha * fade * Math.sin(Math.PI * Math.min(1, ph * 1.15));
+    _smokePuff(ctx, px, py, r, i % 2 && ph < 0.4 ? S.rgbDark : S.rgb, a);
+  }
 }
 
 // Runtime-only (non salvato): istante di comparsa di ogni tile animato, per

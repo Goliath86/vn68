@@ -371,6 +371,9 @@
         },
         "helicopter": {
           "type": "string"
+        },
+        "thunder": {
+          "type": "string"
         }
       },
       "additionalProperties": false

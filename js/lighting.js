@@ -254,7 +254,75 @@ function renderNightGlow(ctx, ts) {
     _glow(ctx, x + ts * 0.5, y + ts * 0.5, L.glowRadius * ts, L.rgb, L.glow);
   }
   ctx.restore();
+  renderFireflies(ctx, ts, now);
   for (const f of G.missionState?.flares || []) _drawFlare(ctx, ts, f, now);
+}
+
+// ── Lucciole ──
+// Di notte, sulla palude e sulle rive (tile di terra accanto a fiume, guado
+// o palude): puntini verdi che vagano piano e si accendono a intermittenza.
+// Solo atmosfera; nella nebbia di guerra più tenui.
+const FIREFLY = {
+  max: 60, // lucciole sulla mappa
+  share: 0.6, // frazione dei tile adatti che ne ha una
+  rgb: "200,255,120",
+  blink: 1.4, // rad/s
+  wander: 0.32, // tile di vagare attorno al centro
+  fogDim: 0.45, // intensità sui tile non visti
+};
+const _FIREFLY_WATER = new Set(["river", "ford", "swamp"]);
+let _fireflyCache = null; // { mapData, flies: [{ c, r, ph }] }
+
+function fireflies() {
+  const md = G.mapData;
+  if (!md) return [];
+  if (_fireflyCache && _fireflyCache.mapData === md) return _fireflyCache.flies;
+  const look = (c, r) =>
+    c < 0 || r < 0 || c >= md.cols || r >= md.rows ? null : tileLook(md.tileTypes[md.grid[r][c]]);
+  const flies = [];
+  for (let r = 0; r < md.rows; r++)
+    for (let c = 0; c < md.cols; c++) {
+      const id = look(c, r);
+      const def = md.tileTypes[md.grid[r][c]];
+      if (!def || def.losBlock === "full" || id === "river" || id === "ford") continue;
+      let ok = id === "swamp";
+      for (let dr = -1; dr <= 1 && !ok; dr++)
+        for (let dc = -1; dc <= 1 && !ok; dc++) if (_FIREFLY_WATER.has(look(c + dc, r + dr))) ok = true;
+      if (!ok) continue;
+      const h = _hash01(c * 53 + r * 97);
+      if (h < FIREFLY.share) flies.push({ c, r, ph: h * 40 });
+    }
+  // Al massimo FIREFLY.max, sparse su tutta la mappa
+  const step = Math.max(1, flies.length / FIREFLY.max);
+  const picked = [];
+  for (let i = 0; i < flies.length && picked.length < FIREFLY.max; i += step) picked.push(flies[Math.floor(i)]);
+  _fireflyCache = { mapData: md, flies: picked };
+  return picked;
+}
+
+function firefliesActive() {
+  return isNight() && fireflies().length > 0;
+}
+
+function renderFireflies(ctx, ts, now) {
+  if (!firefliesActive()) return;
+  const F = FIREFLY;
+  const t = now / 1000;
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  for (const f of fireflies()) {
+    const b = Math.max(0, Math.sin(t * F.blink + f.ph * 3)) ** 6;
+    if (b < 0.03) continue;
+    const ox = 0.5 + F.wander * Math.sin(t * 0.37 + f.ph) * Math.cos(t * 0.11 + f.ph * 0.7);
+    const oy = 0.5 + F.wander * Math.sin(t * 0.29 + f.ph * 1.9);
+    const { x, y } = tileToScreen(f.c, f.r);
+    const px = x + ox * ts,
+      py = y + oy * ts;
+    const dim = isTileVisible(f.c, f.r) ? 1 : F.fogDim;
+    _glow(ctx, px, py, ts * 0.13, F.rgb, 0.45 * b * dim);
+    _glow(ctx, px, py, Math.max(1.5, ts * 0.025), "240,255,210", 0.95 * b * dim);
+  }
+  ctx.restore();
 }
 
 // ── Bengala ──

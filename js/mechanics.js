@@ -923,6 +923,8 @@ function blastTile(col, row) {
     log(t("log.artillery_burn", { label, col, row }), "combat");
   } else {
     log(t("log.artillery_destroyed", { label, col, row }), "combat");
+    // Macerie fumanti (animations.js)
+    addSmoulder(col, row, SMOULDER.rubbleTurns);
   }
 }
 
