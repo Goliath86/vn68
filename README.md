@@ -459,7 +459,7 @@ I teatri **🎲 Zona Ignota** (giungla) e **🎲 Città Ignota** (urbano) non us
 | Media | 22×16 | 7–9 / 8–10 |
 | Grande | 28×20 | 8–10 / 9–11 |
 
-Sulle mappe più grandi crescono in proporzione anche trappole, ostacoli e bunker. I rinforzi restano di 2 VC ma arrivano più di rado (ogni 5/7/9 turni in giungla, 4/6/8 in città), perché le missioni durano di più. Aumentano invece le imboscate, che scattano più tardi e portano più VC. In giungla c'è un terzo guado, in città un terzo ponte. Per la missione Cerca e distruggi servono più eliminazioni (+2 a dimensione); in Ricognizione sulla mappa grande le zone da raggiungere sono 2 invece di 3 (si toglie la più lontana dalla partenza). La dimensione scelta viene ricordata per le partite successive.
+Sulle mappe più grandi crescono in proporzione anche trappole, ostacoli e bunker. I rinforzi restano di 2 VC ma arrivano più di rado (ogni 5/7/9 turni in giungla, 4/6/8 in città), perché le missioni durano di più. Aumentano invece le imboscate, che scattano più tardi e portano più VC. In giungla c'è un terzo guado, in città un terzo ponte. Per la missione Cerca e distruggi servono più eliminazioni (+2 a dimensione). La dimensione scelta viene ricordata per le partite successive.
 
 Su una mappa su due, a qualsiasi dimensione, c'è anche un **mortaista VC** in postazione, in più dei VC iniziali: nella zona dei VC, al riparo (giungla in Zona Ignota, macerie o pagode in Città Ignota), ad almeno 8 tile dalla partenza (di più sulle mappe grandi) e mai su un obiettivo. Il briefing non lo dice: lo si scopre quando arriva il primo colpo.
 
